@@ -4,13 +4,13 @@
 
 # TermKeep
 
-**A free, open-source EN ⇄ ZH desktop translator for Windows that preserves proper nouns and explains them on hover.**
+**A free, open-source EN ⇄ ZH translator (Chrome/Edge Full-Page Bilingual Extension + Windows Desktop `.exe`) that preserves proper nouns and explains them on hover.**
 
 [简体中文](README.md) · [English](README_EN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0ea5e9.svg)](#quick-start)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-6366f1.svg)](#run-or-build-from-source)
+[![Browser Extension](https://img.shields.io/badge/Chrome%20%2F%20Edge-MV3%20Extension-0ea5e9.svg)](#option-1-chrome--edge-browser-extension-translate-rendered-webpages-recommended)
+[![Desktop](https://img.shields.io/badge/Windows-Desktop%20.exe-6366f1.svg)](#option-2-windows-desktop-termkeepexe-system-wide-selection)
 [![Engine](https://img.shields.io/badge/Engine-Free%20%2B%20LLM%20Hybrid-10b981.svg)](#translation-engines)
 
 </div>
@@ -52,7 +52,11 @@ Standard webpage translators constantly mangle proper nouns when translating bet
   - **Zero-Config Free Mode**: Uses a resilient multi-backend free translation chain (Google → MyMemory → Edge with automatic cooldown on failures) combined with placeholder protection — works out of the box with no API key.
   - **Optional Local & Cloud LLMs (OpenAI-Compatible)**: One-click presets for **Ollama** (100% local & free), **LM Studio**, **Google Gemini**, **DeepSeek**, **SiliconFlow**, and **Groq**. In LLM mode, newly encountered proper nouns outside your glossary are automatically preserved and explained in context.
   - **Hybrid Auto Mode (Recommended)**: Uses your configured LLM when reachable, and seamlessly falls back to the free engine in milliseconds if offline or unconfigured.
-- **System-Wide Selection Translation on Windows**
+- **Direct Rendered-Webpage Translation (Chrome / Edge Manifest V3 Extension)**
+  - **Viewport-First Lazy Translation**: Powered by `IntersectionObserver` + `MutationObserver` to handle dynamic SPA sites (GitHub, Reddit, X, docs) smoothly while skipping `<pre>` / `<code>` blocks.
+  - **Bilingual Immersion & Replace Modes**: Press **`Alt + A`** to translate/restore any webpage, **`Alt + S`** to switch between side-by-side bilingual and replace-in-place modes. Preserved proper nouns are highlighted directly inside the page with a **Shadow-DOM isolated hover explanation card** and inline glossary editor.
+  - **Selection Floating Bubble & Context Menus**: Highlight any snippet on a webpage to translate instantly.
+- **System-Wide Selection Translation on Windows (Desktop `.exe`)**
   - Highlight text in any app (browser, PDF viewer, VS Code, chat apps) and press **`Alt + Q`** to open the floating translator near your cursor.
   - Automatically restores your previous clipboard contents after capturing the selection.
   - Includes Always-on-Top toggle, Dark/Light themes, and System Tray background mode.
@@ -63,12 +67,14 @@ Standard webpage translators constantly mangle proper nouns when translating bet
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Alt + Q` | Translate currently selected text in any Windows app (customizable) |
-| `Alt + Shift + Q` | Show / hide the TermKeep floating window |
-| `Ctrl + Enter` | Translate text in the input box |
-| `Esc` | Dismiss tooltip/modal or hide window to system tray |
+| Target | Shortcut | Action |
+| :--- | :--- | :--- |
+| Browser Extension | `Alt + A` | Translate / restore the active webpage |
+| Browser Extension | `Alt + S` | Toggle Bilingual vs. Replace display mode |
+| Windows Desktop | `Alt + Q` | Translate currently selected text in any Windows app (customizable) |
+| Windows Desktop | `Alt + Shift + Q` | Show / hide the TermKeep floating window |
+| Windows Desktop | `Ctrl + Enter` | Translate text in the input box |
+| Both | `Esc` | Dismiss tooltip/modal or hide window |
 
 ---
 
@@ -84,11 +90,22 @@ Standard webpage translators constantly mangle proper nouns when translating bet
 
 ## Quick Start
 
-### Option 1: Standalone `TermKeep.exe`
+### Option 1: Chrome / Edge Browser Extension (Translate Rendered Webpages, Recommended)
+
+Zero build step required — install in 10 seconds:
+
+1. Clone or download this repository, then open your browser's Extensions page:
+   - **Edge**: `edge://extensions`
+   - **Chrome**: `chrome://extensions`
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the **`extension`** folder inside this repository.
+4. Visit any English or Chinese webpage and click the TermKeep toolbar icon (or press **`Alt + A`**) for full-page bilingual translation with highlighted proper nouns and hover explanation cards!
+
+### Option 2: Windows Desktop `TermKeep.exe` (System-Wide Selection)
 
 Download `TermKeep.exe` from [Releases](https://github.com/Xiayuxuann/TermKeep/releases) (or build it below) and double-click to run. Powered by Windows 10/11's built-in Edge WebView2 — no Python or Electron runtime required.
 
-### Option 2: Run or Build from Source
+### Option 3: Run or Build from Source
 
 ```powershell
 git clone https://github.com/Xiayuxuann/TermKeep.git
@@ -117,7 +134,14 @@ The standalone executable will be generated at `dist\TermKeep.exe`.
 
 ```text
 TermKeep/
-├── core/
+├── extension/                 # Chrome / Edge Manifest V3 Browser Extension (direct webpage translation)
+│   ├── manifest.json          # MV3 manifest (context menus, Alt+A / Alt+S shortcuts)
+│   ├── core/                  # ES modules: glossary matching, placeholder protection, language detection
+│   ├── background/            # MV3 Service Worker: CORS-free hybrid translation, caching & storage
+│   ├── content/               # Viewport-first DOM translator + Shadow-DOM hover cards + selection bubble
+│   ├── popup/                 # Toolbar popup (one-click translate/restore, bilingual/replace toggle)
+│   └── options/               # Glossary CRUD, JSON import/export & LLM provider presets
+├── core/                      # Windows Desktop Python core engine
 │   ├── config.py              # Persistent config & LLM provider presets
 │   ├── glossary.py            # Built-in/custom glossary & smart term matching
 │   ├── protector.py           # Placeholder masking & rich segment annotation
@@ -125,15 +149,8 @@ TermKeep/
 │   └── win_hotkey.py          # Native Win32 global hotkeys & selection capture
 ├── data/
 │   └── builtin_glossary.json  # 130+ curated tech/AI/dev proper nouns
-├── web/
-│   ├── index.html             # Floating desktop translator UI
-│   ├── styles.css             # Dark/light themes & interactive hover cards
-│   └── app.js                 # Frontend state, glossary CRUD & settings
-├── scripts/
-│   ├── generate_icon.py       # Multi-size .ico/.png generator
-│   └── record_demo.py         # Automated live demo GIF recorder
-├── tests/
-│   └── test_core.py           # Unit tests & live translation smoke tests
+├── web/                       # Desktop WebView2 floating UI
+├── tests/                     # Python desktop tests + Node.js extension tests
 ├── run.py                     # Windows desktop host (WebView2 + system tray)
 ├── termkeep.spec              # PyInstaller build specification
 └── build_exe.ps1              # One-click test & .exe build script
@@ -141,10 +158,10 @@ TermKeep/
 
 ## Roadmap
 
+- [x] Chrome / Edge Browser Extension (MV3 direct rendered-webpage translation, bilingual/replace modes, Shadow-DOM hover explanation cards, selection bubble)
 - [x] Standalone Windows `.exe` (global hotkeys + system tray + WebView2 floating UI)
 - [x] Hybrid translation engine (zero-config free chain + Ollama / Gemini / DeepSeek / OpenAI-compatible LLMs)
 - [x] Highlighted proper nouns + hover explanation cards + custom JSON glossary import/export
-- [ ] Companion Chrome / Edge browser extension sharing the `core/` proper-noun engine for full-page bilingual reading
 - [ ] Community domain glossary packs (AI, medicine, finance, academia, gaming)
 
 ## License

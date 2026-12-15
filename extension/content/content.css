@@ -1,0 +1,93 @@
+/* Scoped styles injected into webpages by TermKeep */
+
+.tk-trans-block {
+  display: block !important;
+  margin-top: 0.42em !important;
+  margin-bottom: 0.15em !important;
+  padding: 0.18em 0 0.18em 0.68em !important;
+  border-left: 2.5px solid rgba(59, 130, 246, 0.55) !important;
+  font-size: var(--tk-fs, 0.96em) !important;
+  line-height: var(--tk-lh, 1.65) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  color: inherit !important;
+  opacity: 0.92;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: start;
+}
+
+.tk-trans-block.tk-loading {
+  opacity: 0.55;
+  font-size: 12.5px !important;
+  border-left-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+.tk-trans-block.tk-error {
+  color: #ef4444 !important;
+  border-left-color: rgba(239, 68, 68, 0.6) !important;
+  font-size: 12.5px !important;
+}
+
+/* Replace mode: visually hide original content cleanly without mutating host framework nodes */
+[data-tk-replace="1"] {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+[data-tk-replace="1"] > :not(.tk-trans-block) {
+  display: none !important;
+}
+
+[data-tk-replace="1"] > .tk-trans-block {
+  margin-top: 0 !important;
+  padding-left: 0 !important;
+  border-left: none !important;
+  opacity: 1 !important;
+}
+
+/* Preserved Proper-Noun Highlight Pills inside rendered webpages */
+.tk-term {
+  display: inline !important;
+  padding: 0.04em 0.36em !important;
+  margin: 0 0.08em !important;
+  border-radius: 5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border-bottom: 1.5px solid rgba(14, 165, 233, 0.55) !important;
+  background: rgba(14, 165, 233, 0.14) !important;
+  color: inherit !important;
+  transition: background-color 140ms ease, filter 140ms ease;
+}
+
+.tk-term:hover {
+  background: rgba(14, 165, 233, 0.25) !important;
+}
+
+.tk-term.tk-src-custom {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-bottom-color: rgba(245, 158, 11, 0.65) !important;
+}
+
+.tk-term.tk-src-custom:hover {
+  background: rgba(245, 158, 11, 0.28) !important;
+}
+
+.tk-term.tk-src-ai {
+  background: rgba(139, 92, 246, 0.16) !important;
+  border-bottom-color: rgba(139, 92, 246, 0.65) !important;
+}
+
+.tk-term.tk-src-ai:hover {
+  background: rgba(139, 92, 246, 0.28) !important;
+}
+
+.tk-term.tk-src-heuristic {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-bottom-color: rgba(16, 185, 129, 0.58) !important;
+}
+
+.tk-term.tk-src-heuristic:hover {
+  background: rgba(16, 185, 129, 0.26) !important;
+}

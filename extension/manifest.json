@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "TermKeep · 专有名词友好网页翻译",
+  "short_name": "TermKeep",
+  "version": "0.2.0",
+  "description": "开源免费的中英网页双语翻译器：保留专有名词不乱翻（拒绝把 Copilot 翻成副驾驶），悬停即可查看释义卡片，支持零配置免费引擎与 Ollama / Gemini / DeepSeek。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TermKeep · 翻译当前网页",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-page-translate": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "翻译 / 还原当前网页（双语对照）"
+    },
+    "toggle-display-style": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "切换双语对照 / 译文替换模式"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["data/builtin_glossary.json", "icons/icon48.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

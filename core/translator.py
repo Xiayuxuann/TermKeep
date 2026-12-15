@@ -31,8 +31,8 @@ def detect_direction(text: str, preference: str = "auto") -> tuple[str, str]:
 
     cjk_count = len(CJK_RE.findall(text))
     latin_count = len(LATIN_RE.findall(text))
-    # Even when a Chinese sentence contains several English proper nouns, 2+ CJK chars with >=25% weight implies Chinese.
-    if cjk_count > 0 and (cjk_count * 2 >= latin_count or cjk_count >= 6):
+    # Chinese tech sentences often contain multiple English proper nouns; 3+ CJK chars indicates Chinese.
+    if cjk_count >= 3 or (cjk_count > 0 and cjk_count * 3 >= latin_count):
         return "zh", "en"
     return "en", "zh"
 

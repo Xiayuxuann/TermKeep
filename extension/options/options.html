@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TermKeep 扩展设置与词库管理</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">TK</div>
+        <div>
+          <h1>TermKeep 浏览器扩展设置</h1>
+          <p>管理专有名词词库、翻译引擎与免费/本地大模型接入（与桌面版词库 JSON 互通）</p>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <button class="nav-pill active" data-section="glossary">专有名词词库 (<span id="count-badge">0</span>)</button>
+        <button class="nav-pill" data-section="settings">引擎与大模型设置</button>
+      </div>
+    </header>
+
+    <!-- SECTION: GLOSSARY -->
+    <section id="sec-glossary" class="section active">
+      <div class="toolbar">
+        <input id="search-input" class="input" type="search" placeholder="搜索专有名词、分类或释义..." />
+        <button id="btn-add" class="btn primary">+ 新增专有名词</button>
+        <button id="btn-import" class="btn">导入 JSON</button>
+        <button id="btn-export" class="btn">导出自定义</button>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="custom">自定义词条</button>
+        <button class="filter-btn" data-filter="builtin">内置词库</button>
+      </div>
+
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </section>
+
+    <!-- SECTION: SETTINGS -->
+    <section id="sec-settings" class="section">
+      <div class="card">
+        <h2>翻译策略</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfg-mode">引擎工作模式</label>
+            <select id="cfg-mode" class="input">
+              <option value="hybrid">混合模式（已配大模型优先，否则秒切免费引擎）</option>
+              <option value="free">纯免费零配置（免费接口 + 词库/规则保护）</option>
+              <option value="llm">纯大模型模式（自动发现新专有名词并动态解释）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg-free">免费引擎优先级</label>
+            <select id="cfg-free" class="input">
+              <option value="auto">自动优选（Google → MyMemory）</option>
+              <option value="google">Google Translate 免费接口</option>
+              <option value="mymemory">MyMemory 免费接口（无需代理）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg-style">默认网页翻译样式</label>
+            <select id="cfg-style" class="input">
+              <option value="bilingual">双语对照（原文下方显示译文）</option>
+              <option value="replace">译文替换（仅显示译文）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg-dir">默认翻译方向</label>
+            <select id="cfg-dir" class="input">
+              <option value="auto">自动检测 中 ⇄ 英</option>
+              <option value="en2zh">英文 → 简体中文</option>
+              <option value="zh2en">中文 → English</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <div>
+            <strong>智能识别未收录的专有名词</strong>
+            <div class="hint">自动保护驼峰命名（FastAPI、DeepMind）、点分框架名（Next.js、Vue.js）、版本号（DeepSeek-R1）及技术缩写</div>
+          </div>
+          <input id="cfg-heuristic" type="checkbox" />
+        </label>
+
+        <label class="switch-row">
+          <div>
+            <strong>网页划词浮泡翻译</strong>
+            <div class="hint">在网页中选中任意文字后，在选区旁弹出小巧的 TK 翻译图标</div>
+          </div>
+          <input id="cfg-bubble" type="checkbox" />
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>大模型配置（OpenAI 兼容接口 · 可选）</h2>
+        <p class="hint">支持本地完全免费的 <strong>Ollama / LM Studio</strong>（注意 Ollama 需开启 CORS：环境变量 <code>OLLAMA_ORIGINS=*</code>），或 <strong>Gemini / DeepSeek / 硅基流动 / Groq</strong>。</p>
+        <div id="presets" class="presets"></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfg-url">API Base URL</label>
+            <input id="cfg-url" class="input" type="text" placeholder="http://127.0.0.1:11434/v1" />
+          </div>
+          <div class="field">
+            <label for="cfg-model">模型名称</label>
+            <input id="cfg-model" class="input" type="text" placeholder="qwen2.5:7b" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfg-key">API Key</label>
+          <input id="cfg-key" class="input" type="password" placeholder="本地 Ollama 可留空" />
+        </div>
+        <div class="action-row">
+          <button id="btn-test" class="btn" type="button">测试大模型连接</button>
+          <span id="test-msg" class="hint"></span>
+        </div>
+      </div>
+
+      <div class="save-bar">
+        <button id="btn-save" class="btn primary">保存全部设置</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Add / Edit Term Modal -->
+  <div id="term-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="m-title">新增专有名词</h3>
+      <div class="field">
+        <label>专有名词原文 *</label>
+        <input id="m-term" class="input" type="text" placeholder="如 Copilot、Transformer、鸿蒙" />
+      </div>
+      <div class="field">
+        <label>分类标签</label>
+        <input id="m-cat" class="input" type="text" placeholder="AI 工具 / 框架 / 自定义" />
+      </div>
+      <div class="field">
+        <label>中文释义</label>
+        <textarea id="m-zh" class="input" rows="3" placeholder="简明中文解释..."></textarea>
+      </div>
+      <div class="field">
+        <label>英文释义（可选）</label>
+        <textarea id="m-en" class="input" rows="2" placeholder="Optional concise English explanation..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button id="m-cancel" class="btn">取消</button>
+        <button id="m-save" class="btn primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import / Export Modal -->
+  <div id="io-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="io-title">导入 / 导出自定义词库</h3>
+      <p id="io-hint" class="hint"></p>
+      <textarea id="io-text" class="input mono" rows="10" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button id="io-close" class="btn">关闭</button>
+        <button id="io-ok" class="btn primary">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="options.js"></script>
+</body>
+</html>
