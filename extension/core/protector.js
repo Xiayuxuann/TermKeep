@@ -55,7 +55,7 @@ export function restorePlainText(translated, placeholders) {
 export function annotateSegments(translatedText, termEntries) {
   if (!translatedText) return { segments: [], terms: [] };
 
-  const priority = { custom: 0, ai: 1, builtin: 2, heuristic: 3 };
+  const priority = { code: 0, custom: 1, ai: 2, builtin: 3, heuristic: 4 };
   const byKey = new Map();
 
   for (const entry of termEntries || []) {

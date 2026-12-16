@@ -10,7 +10,11 @@ const state = {
   popoverCloseTimer: null,
   translating: false,
   ioMode: "export",
+  history: [],
 };
+
+const HISTORY_STORAGE_KEY = "termkeep_desktop_history_v1";
+const MAX_HISTORY = 20;
 
 const SOURCE_LABELS = {
   custom: "自定义词库",
@@ -97,6 +101,7 @@ async function runTranslate() {
 
     state.lastResult = res;
     renderResult(res);
+    pushHistory(res);
   } catch (err) {
     body.innerHTML = `<div class="error-box">翻译出错：${escapeHtml(err.message || String(err))}</div>`;
     $("#engine-badge").textContent = "翻译失败";
@@ -467,6 +472,64 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function loadHistory() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+    state.history = Array.isArray(raw) ? raw.slice(0, MAX_HISTORY) : [];
+  } catch {
+    state.history = [];
+  }
+  renderHistory();
+}
+
+function pushHistory(res) {
+  if (!res || !res.source_text || !res.translated_text) return;
+  const src = res.source_text.trim();
+  state.history = [
+    res,
+    ...state.history.filter((item) => item && item.source_text !== src),
+  ].slice(0, MAX_HISTORY);
+  try {
+    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(state.history));
+  } catch {
+    // Ignore storage quota errors
+  }
+  renderHistory();
+}
+
+function renderHistory() {
+  const countEl = $("#history-count");
+  if (countEl) {
+    countEl.textContent = state.history.length ? `(${state.history.length})` : "";
+  }
+  const list = $("#history-list");
+  if (!list) return;
+  list.innerHTML = "";
+  if (!state.history.length) {
+    list.innerHTML = `<div class="muted-text" style="padding:12px;">暂无翻译历史</div>`;
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  state.history.forEach((item) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "history-item";
+    btn.innerHTML = `
+      <span class="history-src">${escapeHtml(item.source_text)}</span>
+      <span class="history-tgt">${escapeHtml(item.translated_text)}</span>
+    `;
+    btn.addEventListener("click", () => {
+      $("#source-input").value = item.source_text || "";
+      updateCharCount();
+      state.lastResult = item;
+      renderResult(item);
+      $("#history-panel").classList.add("hidden");
+    });
+    frag.appendChild(btn);
+  });
+  list.appendChild(frag);
+}
+
 /* Global callbacks triggered by Python (hotkey selection capture) */
 window.__termkeepReceiveText = function (text) {
   switchTab("translate");
@@ -512,6 +575,22 @@ function bindEvents() {
     updateCharCount();
     renderEmptyResult();
     $("#source-input").focus();
+  });
+
+  $("#btn-history").addEventListener("click", () => {
+    $("#history-panel").classList.toggle("hidden");
+    renderHistory();
+  });
+
+  $("#btn-clear-history").addEventListener("click", () => {
+    state.history = [];
+    try {
+      localStorage.removeItem(HISTORY_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+    renderHistory();
+    showToast("翻译历史已清空");
   });
 
   $("#btn-copy").addEventListener("click", async () => {
@@ -703,6 +782,7 @@ function bindEvents() {
 
 async function initApp() {
   bindEvents();
+  loadHistory();
   const api = getApi();
   if (!api) return;
 

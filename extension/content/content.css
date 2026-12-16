@@ -91,3 +91,14 @@
 .tk-term.tk-src-heuristic:hover {
   background: rgba(16, 185, 129, 0.26) !important;
 }
+
+.tk-term.tk-src-code {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace !important;
+  font-size: 0.9em !important;
+  background: rgba(148, 163, 184, 0.16) !important;
+  border-bottom-color: rgba(148, 163, 184, 0.55) !important;
+}
+
+.tk-term.tk-src-code:hover {
+  background: rgba(148, 163, 184, 0.28) !important;
+}

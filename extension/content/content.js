@@ -12,6 +12,7 @@
 
   const BLOCK_SELECTOR = "p, h1, h2, h3, h4, h5, h6, li, blockquote, dd, dt, figcaption, summary, td, th";
   const SOURCE_LABELS = {
+    code: "行内代码",
     custom: "自定义词库",
     ai: "AI 上下文释义",
     builtin: "内置词库",
@@ -21,6 +22,8 @@
   const state = {
     active: false,
     displayStyle: "bilingual", // "bilingual" | "replace"
+    directionPref: "auto",
+    effectiveDirection: "auto", // locked per-page direction when translating full page
     selectionBubbleEnabled: true,
     translatedCount: 0,
     pendingCount: 0,
@@ -32,11 +35,13 @@
     maxConcurrent: 4,
     activeBlocks: new Set(),
     blockOriginText: new WeakMap(),
+    blockCodeTerms: new WeakMap(),
     activePopoverMeta: null,
     activePopoverBlock: null,
     popoverTimer: null,
     selectionText: "",
     selectionRect: null,
+    lastSelectionTranslated: "",
   };
 
   // Shadow-DOM host for completely isolated tooltip, selection popup & status pill
@@ -260,7 +265,10 @@
       <div id="tk-sel-card" class="sel-card hidden">
         <div class="sel-head">
           <span class="sel-brand">TermKeep 划词翻译 <span id="sel-meta" class="sel-meta"></span></span>
-          <button id="sel-close" class="btn" type="button" style="padding:1px 6px;">✕</button>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button id="sel-copy" class="btn" type="button" style="padding:1px 7px;">复制</button>
+            <button id="sel-close" class="btn" type="button" style="padding:1px 6px;">✕</button>
+          </div>
         </div>
         <div id="sel-body" class="sel-body"></div>
       </div>
@@ -269,6 +277,7 @@
         <span class="pill-dot"></span>
         <span id="pill-text">TermKeep 双语翻译中</span>
         <button id="pill-style" class="pill-btn" type="button">切换为译文替换</button>
+        <button id="pill-refresh" class="pill-btn" type="button" title="应用最新词库/引擎设置并重新翻译本页">重译</button>
         <button id="pill-restore" class="pill-btn" type="button">还原网页</button>
       </div>
     `;
@@ -338,6 +347,18 @@
       }
     });
 
+    shadowRoot.getElementById("sel-copy").addEventListener("click", async () => {
+      if (!state.lastSelectionTranslated) return;
+      try {
+        await navigator.clipboard.writeText(state.lastSelectionTranslated);
+        const btn = shadowRoot.getElementById("sel-copy");
+        btn.textContent = "已复制";
+        setTimeout(() => { btn.textContent = "复制"; }, 1400);
+      } catch {
+        // Clipboard permission unavailable
+      }
+    });
+
     shadowRoot.getElementById("sel-close").addEventListener("click", () => {
       selectionCardEl.classList.add("hidden");
       hidePopover();
@@ -345,6 +366,11 @@
 
     shadowRoot.getElementById("pill-style").addEventListener("click", () => {
       toggleDisplayStyle();
+    });
+
+    shadowRoot.getElementById("pill-refresh").addEventListener("click", () => {
+      stopPageTranslation();
+      startPageTranslation();
     });
 
     shadowRoot.getElementById("pill-restore").addEventListener("click", () => {
@@ -441,10 +467,39 @@
   }
 
   function extractCleanText(el) {
-    // Collect visible text excluding code/pre/injected translation spans
+    // Collect visible text excluding injected translation spans & non-content tags
     const clone = el.cloneNode(true);
     clone.querySelectorAll(".tk-trans-block, script, style, svg, noscript").forEach((n) => n.remove());
     return (clone.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function extractInlineCodeTerms(el) {
+    const set = new Set();
+    el.querySelectorAll("code, kbd, samp").forEach((node) => {
+      if (node.closest(".tk-trans-block")) return;
+      const t = (node.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length >= 2 && t.length <= 72 && /[A-Za-z0-9_./-]/.test(t)) {
+        set.add(t);
+      }
+    });
+    return Array.from(set);
+  }
+
+  function detectTextLang(text) {
+    const cjk = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+    const latin = (text.match(/[A-Za-z]/g) || []).length;
+    return cjk >= 3 || (cjk > 0 && cjk * 3 >= latin) ? "zh" : "en";
+  }
+
+  function detectDominantDirection(items, preference) {
+    if (preference === "en2zh" || preference === "zh2en") return preference;
+    let zhVotes = 0;
+    let enVotes = 0;
+    for (const item of items.slice(0, 30)) {
+      if (detectTextLang(item.text) === "zh") zhVotes += 1;
+      else enVotes += 1;
+    }
+    return zhVotes > enVotes ? "zh2en" : "en2zh";
   }
 
   function isWorthTranslating(text) {
@@ -561,15 +616,24 @@
     if (!state.active || !document.contains(el)) return;
     if (el.dataset.tkState === "loading" || el.dataset.tkState === "done") return;
 
+    // Skip paragraphs already in the page's target language so mixed comment sections stay clean
+    const targetLang = state.effectiveDirection === "zh2en" ? "en" : "zh";
+    if (detectTextLang(text) === targetLang) {
+      el.dataset.tkState = "skipped";
+      return;
+    }
+
     el.dataset.tkState = "loading";
     state.activeBlocks.add(el);
     state.blockOriginText.set(el, text);
+    const codeTerms = extractInlineCodeTerms(el);
+    state.blockCodeTerms.set(el, codeTerms);
 
     const transNode = getOrCreateTransNode(el);
     transNode.className = "tk-trans-block tk-loading";
     transNode.textContent = "TermKeep 翻译中...";
 
-    state.queue.push({ el, text, transNode });
+    state.queue.push({ el, text, transNode, codeTerms });
     state.pendingCount += 1;
     updateStatusPill();
     drainQueue();
@@ -588,9 +652,16 @@
     }
   }
 
-  async function processJob({ el, text, transNode }) {
+  async function processJob({ el, text, transNode, codeTerms }) {
     if (!state.active || !document.contains(el)) return;
-    const res = await sendBg({ type: "TRANSLATE_TEXT", text });
+    const res = await sendBg({
+      type: "TRANSLATE_TEXT",
+      text,
+      overrides: {
+        direction: state.effectiveDirection,
+        extraTerms: codeTerms || [],
+      },
+    });
     if (!state.active || !document.contains(el)) return;
 
     if (!res || !res.ok) {
@@ -620,10 +691,19 @@
   async function retranslateBlock(el) {
     const text = state.blockOriginText.get(el) || extractCleanText(el);
     if (!text) return;
+    const codeTerms = state.blockCodeTerms.get(el) || extractInlineCodeTerms(el);
     const transNode = getOrCreateTransNode(el);
     transNode.className = "tk-trans-block tk-loading";
     transNode.textContent = "正在更新词条并重译...";
-    const res = await sendBg({ type: "TRANSLATE_TEXT", text, overrides: { bypassCache: true } });
+    const res = await sendBg({
+      type: "TRANSLATE_TEXT",
+      text,
+      overrides: {
+        bypassCache: true,
+        direction: state.effectiveDirection,
+        extraTerms: codeTerms,
+      },
+    });
     if (res && res.ok) {
       el.dataset.tkState = "done";
       transNode.className = "tk-trans-block";
@@ -649,8 +729,12 @@
     const boot = await sendBg({ type: "GET_BOOTSTRAP" });
     if (boot && boot.ok && boot.config) {
       state.displayStyle = boot.config.display_style || "bilingual";
+      state.directionPref = boot.config.direction || "auto";
       state.selectionBubbleEnabled = boot.config.selection_bubble !== false;
     }
+
+    const initialItems = collectCandidates(document.body);
+    state.effectiveDirection = detectDominantDirection(initialItems, state.directionPref);
 
     state.active = true;
     state.translatedCount = 0;
@@ -671,7 +755,12 @@
       { rootMargin: "320px 0px" }
     );
 
-    observeNewBlocks(document.body);
+    for (const { el, text } of initialItems) {
+      el.dataset.tkState = "queued";
+      state.blockOriginText.set(el, text);
+      state.activeBlocks.add(el);
+      state.observer.observe(el);
+    }
 
     state.mutationObserver = new MutationObserver(() => {
       if (!state.active) return;
@@ -738,6 +827,7 @@
       return;
     }
 
+    state.lastSelectionTranslated = res.translated_text || "";
     shadowRoot.getElementById("sel-meta").textContent = `· ${res.engine_used} (${res.latency_ms}ms)`;
     const bodyEl = shadowRoot.getElementById("sel-body");
     bodyEl.textContent = "";
@@ -789,11 +879,20 @@
     }
   });
 
-  // Load initial bubble preference
+  // Load initial preferences & auto-translate if current hostname is configured for auto-translate
   sendBg({ type: "GET_BOOTSTRAP" }).then((boot) => {
-    if (boot && boot.ok && boot.config) {
-      state.displayStyle = boot.config.display_style || "bilingual";
-      state.selectionBubbleEnabled = boot.config.selection_bubble !== false;
+    if (!boot || !boot.ok || !boot.config) return;
+    const cfg = boot.config;
+    state.displayStyle = cfg.display_style || "bilingual";
+    state.directionPref = cfg.direction || "auto";
+    state.selectionBubbleEnabled = cfg.selection_bubble !== false;
+
+    const host = (window.location.hostname || "").toLowerCase();
+    if (!host) return;
+    const excluded = new Set((cfg.excluded_hosts || []).map((h) => String(h).toLowerCase()));
+    const autoHosts = new Set((cfg.auto_translate_hosts || []).map((h) => String(h).toLowerCase()));
+    if (!excluded.has(host) && autoHosts.has(host)) {
+      startPageTranslation();
     }
   });
 

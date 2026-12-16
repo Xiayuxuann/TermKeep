@@ -1,135 +1,1100 @@
 [
-  {"term": "GitHub Copilot", "category": "AI 工具", "explanation_zh": "GitHub 与 OpenAI 合作推出的 AI 编程助手，可在编辑器中自动补全代码、解释逻辑并参与对话编程。", "explanation_en": "An AI coding assistant developed by GitHub that provides code completion, explanations, and chat-based development inside IDEs."},
-  {"term": "Microsoft Copilot", "category": "AI 工具", "explanation_zh": "微软推出的 AI 智能助手，集成于 Windows、Edge 与 Microsoft 365 办公套件中。", "explanation_en": "Microsoft's AI assistant integrated across Windows, Edge, and Microsoft 365 apps."},
-  {"term": "Copilot", "category": "AI 工具", "explanation_zh": "微软/GitHub 推出的 AI 智能助手品牌（常被机翻为“副驾驶”），广泛用于代码编写与日常办公辅助。", "explanation_en": "An AI assistant brand by Microsoft and GitHub for coding and productivity tasks."},
-  {"term": "ChatGPT", "category": "AI 模型/应用", "explanation_zh": "OpenAI 推出的对话式大语言模型应用，支持问答、写作、编程、分析与多模态交互。", "explanation_en": "OpenAI's conversational AI application powered by the GPT family of large language models."},
-  {"term": "OpenAI", "category": "AI 机构", "explanation_zh": "总部位于美国的人工智能研究公司，代表产品包括 GPT 系列模型、ChatGPT、Sora 与 Whisper。", "explanation_en": "An AI research and deployment company known for GPT models, ChatGPT, Sora, and Whisper."},
-  {"term": "Anthropic", "category": "AI 机构", "explanation_zh": "专注人工智能安全与大语言模型研发的公司，代表产品为 Claude 系列模型。", "explanation_en": "An AI safety and research company that builds the Claude family of language models."},
-  {"term": "Claude", "category": "AI 模型/应用", "explanation_zh": "Anthropic 开发的 AI 大语言模型系列，以长上下文理解、代码能力和自然写作著称。", "explanation_en": "A family of large language models developed by Anthropic, known for coding and long-context reasoning."},
-  {"term": "Gemini", "category": "AI 模型/应用", "explanation_zh": "Google DeepMind 推出的原生多模态大语言模型系列，支持文本、图像、音频、视频和代码理解。", "explanation_en": "Google DeepMind's natively multimodal AI model family supporting text, vision, audio, video, and code."},
-  {"term": "DeepSeek", "category": "AI 模型/应用", "explanation_zh": "深度求索推出的开源大语言模型与推理模型系列（如 DeepSeek-V3、DeepSeek-R1），性价比与推理能力突出。", "explanation_en": "A family of open-weight language and reasoning models (such as V3 and R1) developed by DeepSeek."},
-  {"term": "Qwen", "category": "AI 模型/应用", "explanation_zh": "阿里云开源的通义千问大语言模型与多模态模型系列，在中文与多语言任务上表现优秀。", "explanation_en": "Alibaba Cloud's open-weight large language and multimodal model family (Tongyi Qianwen)."},
-  {"term": "Llama", "category": "AI 模型/应用", "explanation_zh": "Meta 发布的开源权重大语言模型系列，广泛应用于本地部署与微调生态。", "explanation_en": "Meta's family of open-weight large language models widely used for local deployment and fine-tuning."},
-  {"term": "Ollama", "category": "AI 工具", "explanation_zh": "轻量级本地大模型运行工具，支持在个人电脑上一键拉取并离线运行 Llama、DeepSeek、Qwen 等开源模型。", "explanation_en": "A lightweight tool for downloading and running open-source large language models locally."},
-  {"term": "LM Studio", "category": "AI 工具", "explanation_zh": "带图形界面的本地大模型管理工具，支持下载 GGUF 模型并提供本地 OpenAI 兼容 API。", "explanation_en": "A desktop application for discovering, running, and serving local LLMs with an OpenAI-compatible API."},
-  {"term": "vLLM", "category": "AI 框架", "explanation_zh": "高性能开源大语言模型推理与服务引擎，采用 PagedAttention 技术显著提升吞吐量。", "explanation_en": "A high-throughput open-source LLM inference and serving engine featuring PagedAttention."},
-  {"term": "Hugging Face", "category": "AI 平台", "explanation_zh": "全球最大的开源 AI 社区与模型托管平台，提供海量预训练模型、数据集及 Transformers 库。", "explanation_en": "A leading open-source AI hub hosting models, datasets, and libraries like Transformers."},
-  {"term": "Transformer", "category": "AI 架构", "explanation_zh": "2017 年由 Google 提出的基于自注意力机制（Self-Attention）的深度学习架构（常被误翻为“变压器”），是现代大语言模型的基石。", "explanation_en": "The attention-based neural network architecture introduced in 2017 that powers modern large language models."},
-  {"term": "LLM", "category": "AI 概念", "explanation_zh": "Large Language Model（大语言模型），在海量文本上预训练而成、具备理解与生成自然语言能力的 AI 模型。", "explanation_en": "Large Language Model, a neural network trained on massive text corpora for language understanding and generation."},
-  {"term": "RAG", "category": "AI 架构", "explanation_zh": "Retrieval-Augmented Generation（检索增强生成），先从外部知识库检索相关资料，再交给大模型结合上下文生成更准确的回答。", "explanation_en": "Retrieval-Augmented Generation, combining external knowledge retrieval with LLM text generation."},
-  {"term": "MCP", "category": "AI 协议", "explanation_zh": "Model Context Protocol（模型上下文协议），用于标准化 AI 应用与外部工具、数据源之间连接的开放协议。", "explanation_en": "Model Context Protocol, an open standard connecting AI models to external tools and data sources."},
-  {"term": "Agent", "category": "AI 概念", "explanation_zh": "智能体：能够自主规划步骤、调用工具、观察环境并完成复杂任务的 AI 系统（语境下通常不建议直译为“代理人”）。", "explanation_en": "An autonomous AI system capable of planning, using tools, and taking multi-step actions to achieve a goal."},
-  {"term": "Prompt", "category": "AI 概念", "explanation_zh": "提示词：输入给大语言模型的指令、问题或上下文描述，用来引导模型产出期望结果。", "explanation_en": "The input instruction, context, or query provided to an AI model to guide its output."},
-  {"term": "Token", "category": "AI / 安全概念", "explanation_zh": "在 AI 中指大模型切分文本的最小计费/计算单元（词元）；在鉴权中指用于身份验证的访问令牌。", "explanation_en": "In AI, the basic text unit processed by an LLM; in authentication, a credential string verifying identity."},
-  {"term": "Embedding", "category": "AI 概念", "explanation_zh": "词嵌入/向量表示：将文本、图像等数据映射为高维数值向量，便于计算语义相似度与检索。", "explanation_en": "A dense numerical vector representation of text or media used for semantic search and similarity."},
-  {"term": "Fine-tuning", "category": "AI 概念", "explanation_zh": "微调：在预训练大模型的基础上，使用特定领域数据继续训练以适配特定任务或风格。", "explanation_en": "The process of further training a pre-trained model on specialized data for a target task."},
-  {"term": "LoRA", "category": "AI 技术", "explanation_zh": "Low-Rank Adaptation（低秩适配），一种高效微调大模型的方法，只需训练极少量新增参数即可大幅降低显存占用。", "explanation_en": "Low-Rank Adaptation, a parameter-efficient fine-tuning method that trains small low-rank matrices."},
-  {"term": "RLHF", "category": "AI 技术", "explanation_zh": "基于人类反馈的强化学习（Reinforcement Learning from Human Feedback），用于让大模型回复更符合人类偏好与安全标准。", "explanation_en": "Reinforcement Learning from Human Feedback, aligning model outputs with human preferences."},
-  {"term": "Chain-of-Thought", "category": "AI 技术", "explanation_zh": "思维链（CoT），引导大模型在给出最终答案前分步骤展示推理过程，以提升复杂问题准确率。", "explanation_en": "A prompting and reasoning technique where models work through intermediate reasoning steps."},
-  {"term": "Zero-shot", "category": "AI 概念", "explanation_zh": "零样本：不提供任何示例，直接让模型根据指令完成从未专门训练过的任务。", "explanation_en": "Performing a task using a model without providing any labeled examples in the prompt."},
-  {"term": "Few-shot", "category": "AI 概念", "explanation_zh": "少样本：在提示词中给出少量输入输出示例，帮助模型快速理解格式和任务规律。", "explanation_en": "Providing a few examples in the prompt to guide an AI model's output format and behavior."},
-  {"term": "AIGC", "category": "AI 概念", "explanation_zh": "AI-Generated Content（人工智能生成内容），泛指由 AI 自动生成的文字、图像、音频、视频和代码。", "explanation_en": "Artificial Intelligence Generated Content across text, images, audio, video, and code."},
-  {"term": "AGI", "category": "AI 概念", "explanation_zh": "Artificial General Intelligence（通用人工智能），指在绝大多数认知任务上达到或超越人类水平的 AI。", "explanation_en": "Artificial General Intelligence, hypothetical AI matching or surpassing human cognitive versatility."},
-  {"term": "LangChain", "category": "AI 框架", "explanation_zh": "流行的开源大模型应用开发框架，用于编排提示词、记忆、检索（RAG）与外部工具调用。", "explanation_en": "An open-source framework for building LLM-powered applications with chains, tools, and retrieval."},
-  {"term": "LlamaIndex", "category": "AI 框架", "explanation_zh": "专注数据索引与检索增强生成（RAG）的开源框架，便于将私有文档接入大语言模型。", "explanation_en": "A data framework for connecting custom data sources to LLMs, widely used for RAG pipelines."},
-  {"term": "Midjourney", "category": "AI 工具", "explanation_zh": "知名的 AI 文生图工具，以高审美、艺术感强的图像生成效果著称。", "explanation_en": "A popular generative AI tool for creating high-aesthetic artwork and images from text prompts."},
-  {"term": "Stable Diffusion", "category": "AI 模型/应用", "explanation_zh": "开源扩散模型文生图生态，支持在本地显卡运行并通过插件、LoRA 精细控制出图。", "explanation_en": "An open-source latent diffusion model family for generating and editing images locally."},
-  {"term": "Whisper", "category": "AI 模型/应用", "explanation_zh": "OpenAI 开源的多语言语音识别（ASR）模型，支持高精度语音转文字与翻译。", "explanation_en": "OpenAI's open-source automatic speech recognition (ASR) model supporting dozens of languages."},
-  {"term": "Sora", "category": "AI 模型/应用", "explanation_zh": "OpenAI 推出的文本生成视频模型，可根据自然语言描述生成连贯的高清视频。", "explanation_en": "OpenAI's text-to-video generative AI model."},
-  {"term": "Perplexity", "category": "AI 工具", "explanation_zh": "结合实时联网搜索与大语言模型的 AI 问答搜索引擎，回答附带信息来源引用。", "explanation_en": "An AI-powered answer engine combining real-time web search with cited LLM summaries."},
-  {"term": "SiliconFlow", "category": "AI 平台", "explanation_zh": "硅基流动，提供 DeepSeek、Qwen 等主流开源大模型高速 API 推理服务的云平台（含免费额度模型）。", "explanation_en": "A cloud inference platform providing fast OpenAI-compatible APIs for open-source AI models."},
-  {"term": "Groq", "category": "AI 平台", "explanation_zh": "主打自研 LPU 芯片的超高速 AI 推理云平台，提供低延迟的开源大模型 API（含免费层级）。", "explanation_en": "An AI inference platform powered by custom LPU hardware for ultra-low-latency LLM APIs."},
-  {"term": "Cursor", "category": "开发工具", "explanation_zh": "基于 VS Code 打造的 AI 原生代码编辑器（常被误翻为“光标”），深度集成多模型代码补全与 Agent 编程。", "explanation_en": "An AI-first code editor built on VS Code with deep inline editing and agentic coding features."},
-  {"term": "VS Code", "category": "开发工具", "explanation_zh": "Visual Studio Code，微软开源的跨平台轻量级代码编辑器，拥有极其丰富的插件生态。", "explanation_en": "Visual Studio Code, Microsoft's lightweight cross-platform source-code editor."},
-  {"term": "Visual Studio", "category": "开发工具", "explanation_zh": "微软推出的大型集成开发环境（IDE），主要用于 C#/.NET、C++ 与 Windows 应用开发。", "explanation_en": "Microsoft's full-featured IDE primarily for .NET, C++, and Windows development."},
-  {"term": "GitHub", "category": "开发平台", "explanation_zh": "全球最大的代码托管与开源协作平台，基于 Git 提供仓库管理、Issue、Pull Request 与 CI/CD 服务。", "explanation_en": "The largest Git-based code hosting and open-source collaboration platform."},
-  {"term": "GitLab", "category": "开发平台", "explanation_zh": "集代码托管、代码审查与 DevOps CI/CD 流水线于一体的开源/私有化研发平台。", "explanation_en": "An integrated DevSecOps platform combining Git repositories, issue tracking, and CI/CD."},
-  {"term": "Git", "category": "开发工具", "explanation_zh": "广泛使用的分布式版本控制系统，用于追踪代码变更、管理分支与多人协作。", "explanation_en": "The industry-standard distributed version control system for tracking source code changes."},
-  {"term": "Pull Request", "category": "开发流程", "explanation_zh": "简称 PR（拉取请求），开发者向项目主干提交代码变更并请求评审合并的标准协作流程。", "explanation_en": "A proposal to merge code changes from one branch into another, enabling code review."},
-  {"term": "Commit", "category": "开发流程", "explanation_zh": "提交记录：在 Git 中将当前代码修改保存为一个带有说明信息的版本快照。", "explanation_en": "A recorded snapshot of staged changes in a Git repository."},
-  {"term": "Docker", "category": "云与运维", "explanation_zh": "主流开源容器化平台，可将应用及其运行环境打包成轻量级镜像，实现跨机器一致部署。", "explanation_en": "A containerization platform that packages applications and dependencies into portable images."},
-  {"term": "Kubernetes", "category": "云与运维", "explanation_zh": "简称 K8s，Google 开源的容器编排系统，用于自动化部署、扩缩容和管理大规模容器集群。", "explanation_en": "An open-source container orchestration system (K8s) for automating deployment and scaling."},
-  {"term": "DevOps", "category": "云与运维", "explanation_zh": "开发（Development）与运维（Operations）的融合实践，强调自动化构建、测试、部署与监控。", "explanation_en": "A set of practices combining software development and IT operations for rapid, reliable delivery."},
-  {"term": "CI/CD", "category": "云与运维", "explanation_zh": "持续集成与持续交付/部署（Continuous Integration / Continuous Delivery），自动执行代码构建、测试和发布。", "explanation_en": "Continuous Integration and Continuous Delivery/Deployment pipelines for automated software releases."},
-  {"term": "PyTorch", "category": "AI 框架", "explanation_zh": "Meta 主导的开源深度学习框架，以动态计算图、Python 友好和学术界广泛应用著称。", "explanation_en": "An open-source deep learning framework led by Meta, favored for research and production AI."},
-  {"term": "TensorFlow", "category": "AI 框架", "explanation_zh": "Google 开源的机器学习与深度学习框架，覆盖训练、移动端部署与大规模推理。", "explanation_en": "Google's open-source machine learning and deep learning framework."},
-  {"term": "CUDA", "category": "硬件/计算", "explanation_zh": "NVIDIA 推出的并行计算平台与编程模型，是利用 N 卡 GPU 加速 AI 训练与推理的核心生态。", "explanation_en": "NVIDIA's parallel computing platform and API for GPU-accelerated workloads."},
-  {"term": "Python", "category": "编程语言", "explanation_zh": "语法简洁、生态庞大的通用编程语言，广泛用于 AI、数据科学、自动化脚本和 Web 后端。", "explanation_en": "A high-level, general-purpose programming language dominant in AI, data science, and scripting."},
-  {"term": "TypeScript", "category": "编程语言", "explanation_zh": "微软推出的 JavaScript 超集，增加了静态类型检查，大幅提升大型前端与全栈项目的可维护性。", "explanation_en": "A strongly typed superset of JavaScript developed by Microsoft that compiles to plain JS."},
-  {"term": "JavaScript", "category": "编程语言", "explanation_zh": "Web 开发的核心脚本语言，驱动现代浏览器交互，也可借助 Node.js 运行在服务端。", "explanation_en": "The core programming language of the web, running in browsers and server runtimes like Node.js."},
-  {"term": "Rust", "category": "编程语言", "explanation_zh": "注重内存安全与零成本抽象的系统级编程语言（常被误翻为“生锈”），性能媲美 C/C++ 且无垃圾回收。", "explanation_en": "A systems programming language focused on performance, reliability, and memory safety without GC."},
-  {"term": "Node.js", "category": "运行时", "explanation_zh": "基于 Chrome V8 引擎的开源 JavaScript 运行时，使 JS 可以在服务端与桌面工具中运行。", "explanation_en": "An open-source JavaScript runtime built on Chrome's V8 engine for server-side and tooling apps."},
-  {"term": "React", "category": "前端框架", "explanation_zh": "Meta 开源的前端用户界面库（常被误翻为“反应”），以组件化与虚拟 DOM 著称。", "explanation_en": "Meta's component-based JavaScript library for building interactive user interfaces."},
-  {"term": "Next.js", "category": "前端框架", "explanation_zh": "Vercel 基于 React 打造的开源全栈 Web 框架，支持服务端渲染（SSR）、静态生成与路由系统。", "explanation_en": "A React-based full-stack web framework by Vercel supporting SSR, static generation, and API routes."},
-  {"term": "Vue", "category": "前端框架", "explanation_zh": "尤雨溪创建的渐进式前端 JavaScript 框架，以易上手、响应式数据绑定和中文文档完善著称。", "explanation_en": "A progressive JavaScript framework for building reactive web user interfaces."},
-  {"term": "Tailwind CSS", "category": "前端工具", "explanation_zh": "实用优先（Utility-First）的现代 CSS 框架，通过组合原子类名快速定制界面样式。", "explanation_en": "A utility-first CSS framework for rapidly building custom user interfaces."},
-  {"term": "Vite", "category": "前端工具", "explanation_zh": "新一代极速前端构建工具与开发服务器，利用原生 ES 模块实现秒级冷启动与热更新。", "explanation_en": "A fast next-generation frontend build tool and dev server using native ES modules."},
-  {"term": "Webpack", "category": "前端工具", "explanation_zh": "经典的前端静态模块打包工具，将 JS、CSS、图片等资源依赖打包为浏览器可运行的产物。", "explanation_en": "A widely used static module bundler for JavaScript and web assets."},
-  {"term": "Electron", "category": "桌面框架", "explanation_zh": "使用 HTML、CSS 和 JavaScript 构建跨平台桌面应用的开源框架（VS Code、Discord 等均基于它）。", "explanation_en": "A framework for building cross-platform desktop apps with web technologies and Chromium."},
-  {"term": "Tauri", "category": "桌面框架", "explanation_zh": "基于 Rust 和系统原生 WebView 的轻量级跨平台桌面应用框架，打包体积远小于 Electron。", "explanation_en": "A lightweight Rust-based desktop app framework using the OS's native webview."},
-  {"term": "WebView2", "category": "系统组件", "explanation_zh": "微软基于 Chromium Edge 提供的 Windows 原生网页视图控件，允许桌面程序轻量嵌入现代 Web 界面。", "explanation_en": "Microsoft's Chromium-based control for embedding modern web UIs inside Windows desktop apps."},
-  {"term": "Chromium", "category": "浏览器引擎", "explanation_zh": "Google 主导的开源浏览器项目，Chrome、Edge、Arc、Brave 等主流浏览器均基于其内核构建。", "explanation_en": "The open-source browser project powering Chrome, Edge, Arc, and many modern browsers."},
-  {"term": "Chrome", "category": "浏览器", "explanation_zh": "Google 推出的网页浏览器，全球市场份额最高，拥有庞大的扩展程序生态。", "explanation_en": "Google's web browser built on Chromium with an extensive extension ecosystem."},
-  {"term": "Edge", "category": "浏览器", "explanation_zh": "微软基于 Chromium 内核推出的 Windows 默认浏览器（常被误翻为“边缘”），内置侧栏与效率工具。", "explanation_en": "Microsoft's Chromium-based web browser built into Windows."},
-  {"term": "Firefox", "category": "浏览器", "explanation_zh": "Mozilla 开发的开源网页浏览器，采用独立的 Gecko 引擎，注重用户隐私与开放网络标准。", "explanation_en": "Mozilla's open-source web browser powered by the Gecko engine with strong privacy focus."},
-  {"term": "Safari", "category": "浏览器", "explanation_zh": "苹果公司在 macOS 与 iOS 上内置的默认浏览器，采用 WebKit 内核。", "explanation_en": "Apple's default WebKit-based web browser on macOS and iOS."},
-  {"term": "Linux", "category": "操作系统", "explanation_zh": "开源类 Unix 操作系统内核及生态，广泛运行在云服务器、开发者设备与嵌入式系统中。", "explanation_en": "An open-source Unix-like OS kernel powering most cloud servers, containers, and dev environments."},
-  {"term": "Ubuntu", "category": "操作系统", "explanation_zh": "最受欢迎的 Linux 发行版之一，以易用性、完善软件源和广泛云端支持著称。", "explanation_en": "One of the most popular Debian-based Linux distributions for desktops and servers."},
-  {"term": "Windows", "category": "操作系统", "explanation_zh": "微软开发的个人电脑操作系统（技术语境中指系统品牌而非“窗户”）。", "explanation_en": "Microsoft's desktop operating system."},
-  {"term": "macOS", "category": "操作系统", "explanation_zh": "苹果公司为 Mac 系列电脑开发的桌面操作系统。", "explanation_en": "Apple's desktop operating system for Mac computers."},
-  {"term": "WSL", "category": "系统工具", "explanation_zh": "Windows Subsystem for Linux，微软提供的兼容层，可在 Windows 内直接流畅运行 Linux 发行版与命令行工具。", "explanation_en": "Windows Subsystem for Linux, allowing native Linux distributions to run inside Windows."},
-  {"term": "PowerShell", "category": "系统工具", "explanation_zh": "微软推出的跨平台命令行终端与自动化脚本语言，面向对象管道设计。", "explanation_en": "Microsoft's object-oriented command-line shell and scripting language."},
-  {"term": "Cloudflare", "category": "云服务", "explanation_zh": "全球知名的网络安全、CDN 加速、DNS 解析与边缘计算（Workers）服务商。", "explanation_en": "A global cloud network providing CDN, DNS, DDoS protection, and edge computing."},
-  {"term": "Vercel", "category": "云服务", "explanation_zh": "专注前端与全栈 Web 应用托管的云平台，Next.js 的母公司，支持 Git 推送自动部署。", "explanation_en": "A cloud platform for frontend and full-stack web deployments, creator of Next.js."},
-  {"term": "Supabase", "category": "云服务", "explanation_zh": "开源后端即服务（BaaS）平台，基于 PostgreSQL 提供数据库、身份认证、文件存储和实时 API。", "explanation_en": "An open-source Firebase alternative built on PostgreSQL with auth, storage, and realtime APIs."},
-  {"term": "Firebase", "category": "云服务", "explanation_zh": "Google 提供的应用开发后端平台，集成实时数据库、身份验证、云函数与消息推送。", "explanation_en": "Google's app development platform offering databases, auth, hosting, and analytics."},
-  {"term": "Stripe", "category": "云服务", "explanation_zh": "全球开发者广泛使用的在线支付基础设施与计费 API 服务商。", "explanation_en": "A global payment processing and billing infrastructure platform for internet businesses."},
-  {"term": "AWS", "category": "云服务", "explanation_zh": "Amazon Web Services，亚马逊旗下的云计算服务平台，全球市场份额领先。", "explanation_en": "Amazon Web Services, the largest global cloud computing platform."},
-  {"term": "Azure", "category": "云服务", "explanation_zh": "微软旗下的云计算平台（常被误翻为“蔚蓝”），提供虚拟机、AI 服务及企业云基础设施。", "explanation_en": "Microsoft's cloud computing platform for hosting, AI, and enterprise services."},
-  {"term": "GCP", "category": "云服务", "explanation_zh": "Google Cloud Platform，谷歌推出的云计算与大数据、AI 托管服务平台。", "explanation_en": "Google Cloud Platform, Google's suite of cloud computing and AI services."},
-  {"term": "PostgreSQL", "category": "数据库", "explanation_zh": "功能强大、高度可靠的开源关系型数据库，支持 JSON、全文检索及 pgvector 向量扩展。", "explanation_en": "A powerful open-source object-relational database system with rich extensions like pgvector."},
-  {"term": "MySQL", "category": "数据库", "explanation_zh": "全球最常用的开源关系型数据库之一，广泛应用于 Web 应用与企业后台。", "explanation_en": "A widely used open-source relational database management system."},
-  {"term": "Redis", "category": "数据库", "explanation_zh": "高性能开源内存键值数据库，常用于缓存、会话存储、排行榜与消息队列。", "explanation_en": "An ultra-fast in-memory key-value data store used for caching, sessions, and queues."},
-  {"term": "MongoDB", "category": "数据库", "explanation_zh": "流行的开源文档型 NoSQL 数据库，以灵活的类 JSON（BSON）文档结构存储数据。", "explanation_en": "A popular document-oriented NoSQL database storing flexible JSON-like documents."},
-  {"term": "SQLite", "category": "数据库", "explanation_zh": "轻量级嵌入式单文件关系型数据库，无需独立服务器进程，常用于桌面软件与移动应用。", "explanation_en": "A lightweight, serverless, single-file relational database embedded in apps."},
-  {"term": "Nginx", "category": "运维工具", "explanation_zh": "高性能开源 Web 服务器、反向代理与负载均衡软件。", "explanation_en": "A high-performance open-source web server, reverse proxy, and load balancer."},
-  {"term": "Notion", "category": "效率工具", "explanation_zh": "集文档笔记、知识库、看板与多维数据库于一体的协作工作空间软件。", "explanation_en": "An all-in-one workspace combining notes, wikis, tasks, and relational databases."},
-  {"term": "Obsidian", "category": "效率工具", "explanation_zh": "基于本地 Markdown 文件的双向链接笔记与个人知识库软件（常被误翻为“黑曜石”）。", "explanation_en": "A local-first Markdown knowledge base and note-taking app with bidirectional links."},
-  {"term": "Figma", "category": "设计工具", "explanation_zh": "基于浏览器的实时协作 UI/UX 界面设计与原型制作工具。", "explanation_en": "A collaborative web-based interface design and prototyping tool."},
-  {"term": "Linear", "category": "效率工具", "explanation_zh": "以极速响应和精致交互著称的现代软件研发项目管理与 Issue 追踪工具。", "explanation_en": "A fast, keyboard-centric issue tracking and project management tool for software teams."},
-  {"term": "Raycast", "category": "效率工具", "explanation_zh": "高度可扩展的快捷键效率启动器，支持插件、剪贴板历史、快捷指令与 AI 辅助。", "explanation_en": "An extensible keyboard-driven launcher and productivity hub."},
-  {"term": "Stack Overflow", "category": "社区/网站", "explanation_zh": "全球程序员最知名的编程技术问答社区。", "explanation_en": "The largest Q&A community for software developers."},
-  {"term": "Hacker News", "category": "社区/网站", "explanation_zh": "由 Y Combinator 运营的科技、创业与编程新闻讨论社区。", "explanation_en": "A social news site focused on computer science, startups, and technology run by Y Combinator."},
-  {"term": "Reddit", "category": "社区/网站", "explanation_zh": "以主题子版块（Subreddit）为核心的大型英文综合讨论社区。", "explanation_en": "A massive network of topic-based online discussion communities (subreddits)."},
-  {"term": "API", "category": "基础概念", "explanation_zh": "Application Programming Interface（应用程序编程接口），不同软件或服务之间互相通信的标准契约。", "explanation_en": "Application Programming Interface, a contract enabling software systems to communicate."},
-  {"term": "SDK", "category": "基础概念", "explanation_zh": "Software Development Kit（软件开发工具包），某平台提供给开发者的代码库、文档与工具集合。", "explanation_en": "Software Development Kit, a bundle of libraries and tools for building on a platform."},
-  {"term": "CLI", "category": "基础概念", "explanation_zh": "Command-Line Interface（命令行界面），通过终端输入文字命令来操作程序的方式。", "explanation_en": "Command-Line Interface, a text-based way to interact with software in a terminal."},
-  {"term": "IDE", "category": "基础概念", "explanation_zh": "Integrated Development Environment（集成开发环境），集成代码编辑、调试、编译与重构功能的软件。", "explanation_en": "Integrated Development Environment combining code editing, debugging, and build tools."},
-  {"term": "DOM", "category": "Web 技术", "explanation_zh": "Document Object Model（文档对象模型），浏览器将 HTML 网页解析为可供 JavaScript 操作的树状结构。", "explanation_en": "Document Object Model, the in-memory tree representation of an HTML document in browsers."},
-  {"term": "GraphQL", "category": "Web 技术", "explanation_zh": "由 Meta 开发的 API 查询语言，允许客户端精确声明所需字段，避免多余数据返回。", "explanation_en": "A query language for APIs enabling clients to request exact data structures."},
-  {"term": "gRPC", "category": "Web 技术", "explanation_zh": "Google 开源的高性能远程过程调用框架，基于 HTTP/2 与 Protocol Buffers，常用于微服务通信。", "explanation_en": "A high-performance open-source RPC framework using HTTP/2 and Protocol Buffers."},
-  {"term": "WebSocket", "category": "Web 技术", "explanation_zh": "在单个 TCP 连接上提供全双工实时双向通信的网络协议，常用于聊天、行情与协同编辑。", "explanation_en": "A protocol providing full-duplex real-time communication over a single TCP connection."},
-  {"term": "OAuth", "category": "安全/协议", "explanation_zh": "开放授权协议，允许用户在不暴露密码的情况下授权第三方应用访问特定资源（如“使用 GitHub 登录”）。", "explanation_en": "An open authorization standard allowing delegated access without sharing passwords."},
-  {"term": "JWT", "category": "安全/协议", "explanation_zh": "JSON Web Token，一种紧凑、自包含且带数字签名的 JSON 令牌格式，广泛用于无状态登录鉴权。", "explanation_en": "JSON Web Token, a compact signed token format widely used for stateless authentication."},
-  {"term": "HTTP", "category": "网络协议", "explanation_zh": "超文本传输协议，万维网中浏览器与服务器交换数据的基础协议。", "explanation_en": "Hypertext Transfer Protocol, the foundational data communication protocol of the web."},
-  {"term": "HTTPS", "category": "网络协议", "explanation_zh": "基于 TLS/SSL 加密的安全 HTTP 协议，用于防止网络传输内容被窃听或篡改。", "explanation_en": "HTTP secured with TLS/SSL encryption for private, tamper-proof web communication."},
-  {"term": "DNS", "category": "网络协议", "explanation_zh": "域名系统（Domain Name System），负责把人类易读的网址域名解析为服务器 IP 地址。", "explanation_en": "Domain Name System, translating human-readable domain names into IP addresses."},
-  {"term": "CDN", "category": "网络架构", "explanation_zh": "内容分发网络（Content Delivery Network），通过全球边缘节点缓存资源以加速网页加载。", "explanation_en": "Content Delivery Network, geographically distributed servers speeding up web delivery."},
-  {"term": "SSH", "category": "网络协议", "explanation_zh": "Secure Shell，用于加密远程登录服务器、执行命令及安全传输文件的网络协议。", "explanation_en": "Secure Shell, a cryptographic protocol for secure remote login and file transfer."},
-  {"term": "TLS", "category": "安全/协议", "explanation_zh": "传输层安全协议（SSL 的继任者），为 HTTPS 等网络通信提供加密与身份验证。", "explanation_en": "Transport Layer Security, the cryptographic protocol securing HTTPS connections."},
-  {"term": "SSL", "category": "安全/协议", "explanation_zh": "安全套接字层协议（现已被 TLS 取代，日常仍常统称为 SSL 证书）。", "explanation_en": "Secure Sockets Layer, the predecessor to TLS for encrypted network links."},
-  {"term": "Markdown", "category": "格式标准", "explanation_zh": "轻量级纯文本标记语言，用简单符号排版标题、列表、链接和代码块，广泛用于文档与博客。", "explanation_en": "A lightweight plain-text markup language widely used for documentation and notes."},
-  {"term": "JSON", "category": "格式标准", "explanation_zh": "JavaScript Object Notation，轻量级、人机易读的结构化数据交换格式。", "explanation_en": "JavaScript Object Notation, a lightweight text format for structured data exchange."},
-  {"term": "YAML", "category": "格式标准", "explanation_zh": "以缩进表达层级、可读性强的配置文件格式，常用于 Docker、K8s 与 CI/CD 配置。", "explanation_en": "A human-readable indentation-based serialization format common in config files."},
-  {"term": "Regex", "category": "基础概念", "explanation_zh": "Regular Expression（正则表达式），用特定语法规则高效匹配、查找和替换字符串的模式。", "explanation_en": "Regular Expression, a concise pattern syntax for matching and transforming text."},
-  {"term": "SSR", "category": "Web 技术", "explanation_zh": "Server-Side Rendering（服务端渲染），由服务器先生成完整 HTML 再返回给浏览器，利于首屏速度与 SEO。", "explanation_en": "Server-Side Rendering, generating HTML on the server before sending it to the browser."},
-  {"term": "SaaS", "category": "商业/云模式", "explanation_zh": "Software as a Service（软件即服务），用户无需本地安装维护，通过浏览器按订阅使用云端软件。", "explanation_en": "Software as a Service, cloud-hosted software delivered over the web on demand."},
-  {"term": "GPU", "category": "硬件/计算", "explanation_zh": "图形处理器（显卡核心），因具备海量并行计算单元而成为深度学习与大模型推理的核心算力。", "explanation_en": "Graphics Processing Unit, widely used for parallel rendering and AI workloads."},
-  {"term": "VRAM", "category": "硬件/计算", "explanation_zh": "显存（Video RAM），显卡专用高速内存；本地运行大模型时决定能加载多大参数量的模型。", "explanation_en": "Video RAM on a GPU; a key bottleneck when running local AI models."},
-  {"term": "NPU", "category": "硬件/计算", "explanation_zh": "神经网络处理器（Neural Processing Unit），专为低功耗端侧 AI 推理设计的硬件加速单元。", "explanation_en": "Neural Processing Unit, specialized silicon for energy-efficient on-device AI inference."},
-  {"term": "npm", "category": "包管理器", "explanation_zh": "Node Package Manager，JavaScript 与 Node.js 生态默认的开源软件仓库与包管理工具。", "explanation_en": "The default package manager and registry for JavaScript and Node.js."},
-  {"term": "pip", "category": "包管理器", "explanation_zh": "Python 官方标准的第三方库安装与包管理工具。", "explanation_en": "The standard package installer for Python libraries from PyPI."},
-  {"term": "Conda", "category": "包管理器", "explanation_zh": "跨平台的开源包管理与虚拟环境管理工具，广泛用于 Python、数据科学与 AI 开发。", "explanation_en": "An open-source package and environment manager popular in Python and data science."},
-  {"term": "Vibe Coding", "category": "AI 趋势", "explanation_zh": "氛围编程：指开发者主要用自然语言描述想法与需求，由 AI 编程助手主导编写和迭代代码的开发方式。", "explanation_en": "An AI-assisted coding style driven primarily by high-level natural language prompts and iteration."},
-  {"term": "Open Source", "category": "通用概念", "explanation_zh": "开源：源代码公开且遵循开源协议（如 MIT、Apache 2.0），允许他人自由使用、修改与分发。", "explanation_en": "Software with publicly accessible source code licensed for free use, modification, and sharing."}
+  {
+    "term": "GitHub Copilot",
+    "category": "AI 工具",
+    "explanation_zh": "GitHub 与 OpenAI 合作推出的 AI 编程助手，可在编辑器中自动补全代码、解释逻辑并参与对话编程。",
+    "explanation_en": "An AI coding assistant developed by GitHub that provides code completion, explanations, and chat-based development inside IDEs."
+  },
+  {
+    "term": "Microsoft Copilot",
+    "category": "AI 工具",
+    "explanation_zh": "微软推出的 AI 智能助手，集成于 Windows、Edge 与 Microsoft 365 办公套件中。",
+    "explanation_en": "Microsoft's AI assistant integrated across Windows, Edge, and Microsoft 365 apps."
+  },
+  {
+    "term": "Copilot",
+    "category": "AI 工具",
+    "explanation_zh": "微软/GitHub 推出的 AI 智能助手品牌（常被机翻为“副驾驶”），广泛用于代码编写与日常办公辅助。",
+    "explanation_en": "An AI assistant brand by Microsoft and GitHub for coding and productivity tasks."
+  },
+  {
+    "term": "ChatGPT",
+    "category": "AI 模型/应用",
+    "explanation_zh": "OpenAI 推出的对话式大语言模型应用，支持问答、写作、编程、分析与多模态交互。",
+    "explanation_en": "OpenAI's conversational AI application powered by the GPT family of large language models."
+  },
+  {
+    "term": "OpenAI",
+    "category": "AI 机构",
+    "explanation_zh": "总部位于美国的人工智能研究公司，代表产品包括 GPT 系列模型、ChatGPT、Sora 与 Whisper。",
+    "explanation_en": "An AI research and deployment company known for GPT models, ChatGPT, Sora, and Whisper."
+  },
+  {
+    "term": "Anthropic",
+    "category": "AI 机构",
+    "explanation_zh": "专注人工智能安全与大语言模型研发的公司，代表产品为 Claude 系列模型。",
+    "explanation_en": "An AI safety and research company that builds the Claude family of language models."
+  },
+  {
+    "term": "Claude",
+    "category": "AI 模型/应用",
+    "explanation_zh": "Anthropic 开发的 AI 大语言模型系列，以长上下文理解、代码能力和自然写作著称。",
+    "explanation_en": "A family of large language models developed by Anthropic, known for coding and long-context reasoning."
+  },
+  {
+    "term": "Gemini",
+    "category": "AI 模型/应用",
+    "explanation_zh": "Google DeepMind 推出的原生多模态大语言模型系列，支持文本、图像、音频、视频和代码理解。",
+    "explanation_en": "Google DeepMind's natively multimodal AI model family supporting text, vision, audio, video, and code."
+  },
+  {
+    "term": "DeepSeek",
+    "category": "AI 模型/应用",
+    "explanation_zh": "深度求索推出的开源大语言模型与推理模型系列（如 DeepSeek-V3、DeepSeek-R1），性价比与推理能力突出。",
+    "explanation_en": "A family of open-weight language and reasoning models (such as V3 and R1) developed by DeepSeek."
+  },
+  {
+    "term": "Qwen",
+    "category": "AI 模型/应用",
+    "explanation_zh": "阿里云开源的通义千问大语言模型与多模态模型系列，在中文与多语言任务上表现优秀。",
+    "explanation_en": "Alibaba Cloud's open-weight large language and multimodal model family (Tongyi Qianwen)."
+  },
+  {
+    "term": "Llama",
+    "category": "AI 模型/应用",
+    "explanation_zh": "Meta 发布的开源权重大语言模型系列，广泛应用于本地部署与微调生态。",
+    "explanation_en": "Meta's family of open-weight large language models widely used for local deployment and fine-tuning."
+  },
+  {
+    "term": "Ollama",
+    "category": "AI 工具",
+    "explanation_zh": "轻量级本地大模型运行工具，支持在个人电脑上一键拉取并离线运行 Llama、DeepSeek、Qwen 等开源模型。",
+    "explanation_en": "A lightweight tool for downloading and running open-source large language models locally."
+  },
+  {
+    "term": "LM Studio",
+    "category": "AI 工具",
+    "explanation_zh": "带图形界面的本地大模型管理工具，支持下载 GGUF 模型并提供本地 OpenAI 兼容 API。",
+    "explanation_en": "A desktop application for discovering, running, and serving local LLMs with an OpenAI-compatible API."
+  },
+  {
+    "term": "vLLM",
+    "category": "AI 框架",
+    "explanation_zh": "高性能开源大语言模型推理与服务引擎，采用 PagedAttention 技术显著提升吞吐量。",
+    "explanation_en": "A high-throughput open-source LLM inference and serving engine featuring PagedAttention."
+  },
+  {
+    "term": "Hugging Face",
+    "category": "AI 平台",
+    "explanation_zh": "全球最大的开源 AI 社区与模型托管平台，提供海量预训练模型、数据集及 Transformers 库。",
+    "explanation_en": "A leading open-source AI hub hosting models, datasets, and libraries like Transformers."
+  },
+  {
+    "term": "Transformer",
+    "category": "AI 架构",
+    "explanation_zh": "2017 年由 Google 提出的基于自注意力机制（Self-Attention）的深度学习架构（常被误翻为“变压器”），是现代大语言模型的基石。",
+    "explanation_en": "The attention-based neural network architecture introduced in 2017 that powers modern large language models."
+  },
+  {
+    "term": "LLM",
+    "category": "AI 概念",
+    "explanation_zh": "Large Language Model（大语言模型），在海量文本上预训练而成、具备理解与生成自然语言能力的 AI 模型。",
+    "explanation_en": "Large Language Model, a neural network trained on massive text corpora for language understanding and generation."
+  },
+  {
+    "term": "RAG",
+    "category": "AI 架构",
+    "explanation_zh": "Retrieval-Augmented Generation（检索增强生成），先从外部知识库检索相关资料，再交给大模型结合上下文生成更准确的回答。",
+    "explanation_en": "Retrieval-Augmented Generation, combining external knowledge retrieval with LLM text generation."
+  },
+  {
+    "term": "MCP",
+    "category": "AI 协议",
+    "explanation_zh": "Model Context Protocol（模型上下文协议），用于标准化 AI 应用与外部工具、数据源之间连接的开放协议。",
+    "explanation_en": "Model Context Protocol, an open standard connecting AI models to external tools and data sources."
+  },
+  {
+    "term": "Agent",
+    "category": "AI 概念",
+    "explanation_zh": "智能体：能够自主规划步骤、调用工具、观察环境并完成复杂任务的 AI 系统（语境下通常不建议直译为“代理人”）。",
+    "explanation_en": "An autonomous AI system capable of planning, using tools, and taking multi-step actions to achieve a goal."
+  },
+  {
+    "term": "Prompt",
+    "category": "AI 概念",
+    "explanation_zh": "提示词：输入给大语言模型的指令、问题或上下文描述，用来引导模型产出期望结果。",
+    "explanation_en": "The input instruction, context, or query provided to an AI model to guide its output."
+  },
+  {
+    "term": "Token",
+    "category": "AI / 安全概念",
+    "explanation_zh": "在 AI 中指大模型切分文本的最小计费/计算单元（词元）；在鉴权中指用于身份验证的访问令牌。",
+    "explanation_en": "In AI, the basic text unit processed by an LLM; in authentication, a credential string verifying identity."
+  },
+  {
+    "term": "Embedding",
+    "category": "AI 概念",
+    "explanation_zh": "词嵌入/向量表示：将文本、图像等数据映射为高维数值向量，便于计算语义相似度与检索。",
+    "explanation_en": "A dense numerical vector representation of text or media used for semantic search and similarity."
+  },
+  {
+    "term": "Fine-tuning",
+    "category": "AI 概念",
+    "explanation_zh": "微调：在预训练大模型的基础上，使用特定领域数据继续训练以适配特定任务或风格。",
+    "explanation_en": "The process of further training a pre-trained model on specialized data for a target task."
+  },
+  {
+    "term": "LoRA",
+    "category": "AI 技术",
+    "explanation_zh": "Low-Rank Adaptation（低秩适配），一种高效微调大模型的方法，只需训练极少量新增参数即可大幅降低显存占用。",
+    "explanation_en": "Low-Rank Adaptation, a parameter-efficient fine-tuning method that trains small low-rank matrices."
+  },
+  {
+    "term": "RLHF",
+    "category": "AI 技术",
+    "explanation_zh": "基于人类反馈的强化学习（Reinforcement Learning from Human Feedback），用于让大模型回复更符合人类偏好与安全标准。",
+    "explanation_en": "Reinforcement Learning from Human Feedback, aligning model outputs with human preferences."
+  },
+  {
+    "term": "Chain-of-Thought",
+    "category": "AI 技术",
+    "explanation_zh": "思维链（CoT），引导大模型在给出最终答案前分步骤展示推理过程，以提升复杂问题准确率。",
+    "explanation_en": "A prompting and reasoning technique where models work through intermediate reasoning steps."
+  },
+  {
+    "term": "Zero-shot",
+    "category": "AI 概念",
+    "explanation_zh": "零样本：不提供任何示例，直接让模型根据指令完成从未专门训练过的任务。",
+    "explanation_en": "Performing a task using a model without providing any labeled examples in the prompt."
+  },
+  {
+    "term": "Few-shot",
+    "category": "AI 概念",
+    "explanation_zh": "少样本：在提示词中给出少量输入输出示例，帮助模型快速理解格式和任务规律。",
+    "explanation_en": "Providing a few examples in the prompt to guide an AI model's output format and behavior."
+  },
+  {
+    "term": "AIGC",
+    "category": "AI 概念",
+    "explanation_zh": "AI-Generated Content（人工智能生成内容），泛指由 AI 自动生成的文字、图像、音频、视频和代码。",
+    "explanation_en": "Artificial Intelligence Generated Content across text, images, audio, video, and code."
+  },
+  {
+    "term": "AGI",
+    "category": "AI 概念",
+    "explanation_zh": "Artificial General Intelligence（通用人工智能），指在绝大多数认知任务上达到或超越人类水平的 AI。",
+    "explanation_en": "Artificial General Intelligence, hypothetical AI matching or surpassing human cognitive versatility."
+  },
+  {
+    "term": "LangChain",
+    "category": "AI 框架",
+    "explanation_zh": "流行的开源大模型应用开发框架，用于编排提示词、记忆、检索（RAG）与外部工具调用。",
+    "explanation_en": "An open-source framework for building LLM-powered applications with chains, tools, and retrieval."
+  },
+  {
+    "term": "LlamaIndex",
+    "category": "AI 框架",
+    "explanation_zh": "专注数据索引与检索增强生成（RAG）的开源框架，便于将私有文档接入大语言模型。",
+    "explanation_en": "A data framework for connecting custom data sources to LLMs, widely used for RAG pipelines."
+  },
+  {
+    "term": "Midjourney",
+    "category": "AI 工具",
+    "explanation_zh": "知名的 AI 文生图工具，以高审美、艺术感强的图像生成效果著称。",
+    "explanation_en": "A popular generative AI tool for creating high-aesthetic artwork and images from text prompts."
+  },
+  {
+    "term": "Stable Diffusion",
+    "category": "AI 模型/应用",
+    "explanation_zh": "开源扩散模型文生图生态，支持在本地显卡运行并通过插件、LoRA 精细控制出图。",
+    "explanation_en": "An open-source latent diffusion model family for generating and editing images locally."
+  },
+  {
+    "term": "Whisper",
+    "category": "AI 模型/应用",
+    "explanation_zh": "OpenAI 开源的多语言语音识别（ASR）模型，支持高精度语音转文字与翻译。",
+    "explanation_en": "OpenAI's open-source automatic speech recognition (ASR) model supporting dozens of languages."
+  },
+  {
+    "term": "Sora",
+    "category": "AI 模型/应用",
+    "explanation_zh": "OpenAI 推出的文本生成视频模型，可根据自然语言描述生成连贯的高清视频。",
+    "explanation_en": "OpenAI's text-to-video generative AI model."
+  },
+  {
+    "term": "Perplexity",
+    "category": "AI 工具",
+    "explanation_zh": "结合实时联网搜索与大语言模型的 AI 问答搜索引擎，回答附带信息来源引用。",
+    "explanation_en": "An AI-powered answer engine combining real-time web search with cited LLM summaries."
+  },
+  {
+    "term": "SiliconFlow",
+    "category": "AI 平台",
+    "explanation_zh": "硅基流动，提供 DeepSeek、Qwen 等主流开源大模型高速 API 推理服务的云平台（含免费额度模型）。",
+    "explanation_en": "A cloud inference platform providing fast OpenAI-compatible APIs for open-source AI models."
+  },
+  {
+    "term": "Groq",
+    "category": "AI 平台",
+    "explanation_zh": "主打自研 LPU 芯片的超高速 AI 推理云平台，提供低延迟的开源大模型 API（含免费层级）。",
+    "explanation_en": "An AI inference platform powered by custom LPU hardware for ultra-low-latency LLM APIs."
+  },
+  {
+    "term": "Cursor",
+    "category": "开发工具",
+    "explanation_zh": "基于 VS Code 打造的 AI 原生代码编辑器（常被误翻为“光标”），深度集成多模型代码补全与 Agent 编程。",
+    "explanation_en": "An AI-first code editor built on VS Code with deep inline editing and agentic coding features."
+  },
+  {
+    "term": "VS Code",
+    "category": "开发工具",
+    "explanation_zh": "Visual Studio Code，微软开源的跨平台轻量级代码编辑器，拥有极其丰富的插件生态。",
+    "explanation_en": "Visual Studio Code, Microsoft's lightweight cross-platform source-code editor."
+  },
+  {
+    "term": "Visual Studio",
+    "category": "开发工具",
+    "explanation_zh": "微软推出的大型集成开发环境（IDE），主要用于 C#/.NET、C++ 与 Windows 应用开发。",
+    "explanation_en": "Microsoft's full-featured IDE primarily for .NET, C++, and Windows development."
+  },
+  {
+    "term": "GitHub",
+    "category": "开发平台",
+    "explanation_zh": "全球最大的代码托管与开源协作平台，基于 Git 提供仓库管理、Issue、Pull Request 与 CI/CD 服务。",
+    "explanation_en": "The largest Git-based code hosting and open-source collaboration platform."
+  },
+  {
+    "term": "GitLab",
+    "category": "开发平台",
+    "explanation_zh": "集代码托管、代码审查与 DevOps CI/CD 流水线于一体的开源/私有化研发平台。",
+    "explanation_en": "An integrated DevSecOps platform combining Git repositories, issue tracking, and CI/CD."
+  },
+  {
+    "term": "Git",
+    "category": "开发工具",
+    "explanation_zh": "广泛使用的分布式版本控制系统，用于追踪代码变更、管理分支与多人协作。",
+    "explanation_en": "The industry-standard distributed version control system for tracking source code changes."
+  },
+  {
+    "term": "Pull Request",
+    "category": "开发流程",
+    "explanation_zh": "简称 PR（拉取请求），开发者向项目主干提交代码变更并请求评审合并的标准协作流程。",
+    "explanation_en": "A proposal to merge code changes from one branch into another, enabling code review."
+  },
+  {
+    "term": "Commit",
+    "category": "开发流程",
+    "explanation_zh": "提交记录：在 Git 中将当前代码修改保存为一个带有说明信息的版本快照。",
+    "explanation_en": "A recorded snapshot of staged changes in a Git repository."
+  },
+  {
+    "term": "Docker",
+    "category": "云与运维",
+    "explanation_zh": "主流开源容器化平台，可将应用及其运行环境打包成轻量级镜像，实现跨机器一致部署。",
+    "explanation_en": "A containerization platform that packages applications and dependencies into portable images."
+  },
+  {
+    "term": "Kubernetes",
+    "category": "云与运维",
+    "explanation_zh": "简称 K8s，Google 开源的容器编排系统，用于自动化部署、扩缩容和管理大规模容器集群。",
+    "explanation_en": "An open-source container orchestration system (K8s) for automating deployment and scaling."
+  },
+  {
+    "term": "DevOps",
+    "category": "云与运维",
+    "explanation_zh": "开发（Development）与运维（Operations）的融合实践，强调自动化构建、测试、部署与监控。",
+    "explanation_en": "A set of practices combining software development and IT operations for rapid, reliable delivery."
+  },
+  {
+    "term": "CI/CD",
+    "category": "云与运维",
+    "explanation_zh": "持续集成与持续交付/部署（Continuous Integration / Continuous Delivery），自动执行代码构建、测试和发布。",
+    "explanation_en": "Continuous Integration and Continuous Delivery/Deployment pipelines for automated software releases."
+  },
+  {
+    "term": "PyTorch",
+    "category": "AI 框架",
+    "explanation_zh": "Meta 主导的开源深度学习框架，以动态计算图、Python 友好和学术界广泛应用著称。",
+    "explanation_en": "An open-source deep learning framework led by Meta, favored for research and production AI."
+  },
+  {
+    "term": "TensorFlow",
+    "category": "AI 框架",
+    "explanation_zh": "Google 开源的机器学习与深度学习框架，覆盖训练、移动端部署与大规模推理。",
+    "explanation_en": "Google's open-source machine learning and deep learning framework."
+  },
+  {
+    "term": "CUDA",
+    "category": "硬件/计算",
+    "explanation_zh": "NVIDIA 推出的并行计算平台与编程模型，是利用 N 卡 GPU 加速 AI 训练与推理的核心生态。",
+    "explanation_en": "NVIDIA's parallel computing platform and API for GPU-accelerated workloads."
+  },
+  {
+    "term": "Python",
+    "category": "编程语言",
+    "explanation_zh": "语法简洁、生态庞大的通用编程语言，广泛用于 AI、数据科学、自动化脚本和 Web 后端。",
+    "explanation_en": "A high-level, general-purpose programming language dominant in AI, data science, and scripting."
+  },
+  {
+    "term": "TypeScript",
+    "category": "编程语言",
+    "explanation_zh": "微软推出的 JavaScript 超集，增加了静态类型检查，大幅提升大型前端与全栈项目的可维护性。",
+    "explanation_en": "A strongly typed superset of JavaScript developed by Microsoft that compiles to plain JS."
+  },
+  {
+    "term": "JavaScript",
+    "category": "编程语言",
+    "explanation_zh": "Web 开发的核心脚本语言，驱动现代浏览器交互，也可借助 Node.js 运行在服务端。",
+    "explanation_en": "The core programming language of the web, running in browsers and server runtimes like Node.js."
+  },
+  {
+    "term": "Rust",
+    "category": "编程语言",
+    "explanation_zh": "注重内存安全与零成本抽象的系统级编程语言（常被误翻为“生锈”），性能媲美 C/C++ 且无垃圾回收。",
+    "explanation_en": "A systems programming language focused on performance, reliability, and memory safety without GC."
+  },
+  {
+    "term": "Node.js",
+    "category": "运行时",
+    "explanation_zh": "基于 Chrome V8 引擎的开源 JavaScript 运行时，使 JS 可以在服务端与桌面工具中运行。",
+    "explanation_en": "An open-source JavaScript runtime built on Chrome's V8 engine for server-side and tooling apps."
+  },
+  {
+    "term": "React",
+    "category": "前端框架",
+    "explanation_zh": "Meta 开源的前端用户界面库（常被误翻为“反应”），以组件化与虚拟 DOM 著称。",
+    "explanation_en": "Meta's component-based JavaScript library for building interactive user interfaces."
+  },
+  {
+    "term": "Next.js",
+    "category": "前端框架",
+    "explanation_zh": "Vercel 基于 React 打造的开源全栈 Web 框架，支持服务端渲染（SSR）、静态生成与路由系统。",
+    "explanation_en": "A React-based full-stack web framework by Vercel supporting SSR, static generation, and API routes."
+  },
+  {
+    "term": "Vue",
+    "category": "前端框架",
+    "explanation_zh": "尤雨溪创建的渐进式前端 JavaScript 框架，以易上手、响应式数据绑定和中文文档完善著称。",
+    "explanation_en": "A progressive JavaScript framework for building reactive web user interfaces."
+  },
+  {
+    "term": "Tailwind CSS",
+    "category": "前端工具",
+    "explanation_zh": "实用优先（Utility-First）的现代 CSS 框架，通过组合原子类名快速定制界面样式。",
+    "explanation_en": "A utility-first CSS framework for rapidly building custom user interfaces."
+  },
+  {
+    "term": "Vite",
+    "category": "前端工具",
+    "explanation_zh": "新一代极速前端构建工具与开发服务器，利用原生 ES 模块实现秒级冷启动与热更新。",
+    "explanation_en": "A fast next-generation frontend build tool and dev server using native ES modules."
+  },
+  {
+    "term": "Webpack",
+    "category": "前端工具",
+    "explanation_zh": "经典的前端静态模块打包工具，将 JS、CSS、图片等资源依赖打包为浏览器可运行的产物。",
+    "explanation_en": "A widely used static module bundler for JavaScript and web assets."
+  },
+  {
+    "term": "Electron",
+    "category": "桌面框架",
+    "explanation_zh": "使用 HTML、CSS 和 JavaScript 构建跨平台桌面应用的开源框架（VS Code、Discord 等均基于它）。",
+    "explanation_en": "A framework for building cross-platform desktop apps with web technologies and Chromium."
+  },
+  {
+    "term": "Tauri",
+    "category": "桌面框架",
+    "explanation_zh": "基于 Rust 和系统原生 WebView 的轻量级跨平台桌面应用框架，打包体积远小于 Electron。",
+    "explanation_en": "A lightweight Rust-based desktop app framework using the OS's native webview."
+  },
+  {
+    "term": "WebView2",
+    "category": "系统组件",
+    "explanation_zh": "微软基于 Chromium Edge 提供的 Windows 原生网页视图控件，允许桌面程序轻量嵌入现代 Web 界面。",
+    "explanation_en": "Microsoft's Chromium-based control for embedding modern web UIs inside Windows desktop apps."
+  },
+  {
+    "term": "Chromium",
+    "category": "浏览器引擎",
+    "explanation_zh": "Google 主导的开源浏览器项目，Chrome、Edge、Arc、Brave 等主流浏览器均基于其内核构建。",
+    "explanation_en": "The open-source browser project powering Chrome, Edge, Arc, and many modern browsers."
+  },
+  {
+    "term": "Chrome",
+    "category": "浏览器",
+    "explanation_zh": "Google 推出的网页浏览器，全球市场份额最高，拥有庞大的扩展程序生态。",
+    "explanation_en": "Google's web browser built on Chromium with an extensive extension ecosystem."
+  },
+  {
+    "term": "Edge",
+    "category": "浏览器",
+    "explanation_zh": "微软基于 Chromium 内核推出的 Windows 默认浏览器（常被误翻为“边缘”），内置侧栏与效率工具。",
+    "explanation_en": "Microsoft's Chromium-based web browser built into Windows."
+  },
+  {
+    "term": "Firefox",
+    "category": "浏览器",
+    "explanation_zh": "Mozilla 开发的开源网页浏览器，采用独立的 Gecko 引擎，注重用户隐私与开放网络标准。",
+    "explanation_en": "Mozilla's open-source web browser powered by the Gecko engine with strong privacy focus."
+  },
+  {
+    "term": "Safari",
+    "category": "浏览器",
+    "explanation_zh": "苹果公司在 macOS 与 iOS 上内置的默认浏览器，采用 WebKit 内核。",
+    "explanation_en": "Apple's default WebKit-based web browser on macOS and iOS."
+  },
+  {
+    "term": "Linux",
+    "category": "操作系统",
+    "explanation_zh": "开源类 Unix 操作系统内核及生态，广泛运行在云服务器、开发者设备与嵌入式系统中。",
+    "explanation_en": "An open-source Unix-like OS kernel powering most cloud servers, containers, and dev environments."
+  },
+  {
+    "term": "Ubuntu",
+    "category": "操作系统",
+    "explanation_zh": "最受欢迎的 Linux 发行版之一，以易用性、完善软件源和广泛云端支持著称。",
+    "explanation_en": "One of the most popular Debian-based Linux distributions for desktops and servers."
+  },
+  {
+    "term": "Windows",
+    "category": "操作系统",
+    "explanation_zh": "微软开发的个人电脑操作系统（技术语境中指系统品牌而非“窗户”）。",
+    "explanation_en": "Microsoft's desktop operating system."
+  },
+  {
+    "term": "macOS",
+    "category": "操作系统",
+    "explanation_zh": "苹果公司为 Mac 系列电脑开发的桌面操作系统。",
+    "explanation_en": "Apple's desktop operating system for Mac computers."
+  },
+  {
+    "term": "WSL",
+    "category": "系统工具",
+    "explanation_zh": "Windows Subsystem for Linux，微软提供的兼容层，可在 Windows 内直接流畅运行 Linux 发行版与命令行工具。",
+    "explanation_en": "Windows Subsystem for Linux, allowing native Linux distributions to run inside Windows."
+  },
+  {
+    "term": "PowerShell",
+    "category": "系统工具",
+    "explanation_zh": "微软推出的跨平台命令行终端与自动化脚本语言，面向对象管道设计。",
+    "explanation_en": "Microsoft's object-oriented command-line shell and scripting language."
+  },
+  {
+    "term": "Cloudflare",
+    "category": "云服务",
+    "explanation_zh": "全球知名的网络安全、CDN 加速、DNS 解析与边缘计算（Workers）服务商。",
+    "explanation_en": "A global cloud network providing CDN, DNS, DDoS protection, and edge computing."
+  },
+  {
+    "term": "Vercel",
+    "category": "云服务",
+    "explanation_zh": "专注前端与全栈 Web 应用托管的云平台，Next.js 的母公司，支持 Git 推送自动部署。",
+    "explanation_en": "A cloud platform for frontend and full-stack web deployments, creator of Next.js."
+  },
+  {
+    "term": "Supabase",
+    "category": "云服务",
+    "explanation_zh": "开源后端即服务（BaaS）平台，基于 PostgreSQL 提供数据库、身份认证、文件存储和实时 API。",
+    "explanation_en": "An open-source Firebase alternative built on PostgreSQL with auth, storage, and realtime APIs."
+  },
+  {
+    "term": "Firebase",
+    "category": "云服务",
+    "explanation_zh": "Google 提供的应用开发后端平台，集成实时数据库、身份验证、云函数与消息推送。",
+    "explanation_en": "Google's app development platform offering databases, auth, hosting, and analytics."
+  },
+  {
+    "term": "Stripe",
+    "category": "云服务",
+    "explanation_zh": "全球开发者广泛使用的在线支付基础设施与计费 API 服务商。",
+    "explanation_en": "A global payment processing and billing infrastructure platform for internet businesses."
+  },
+  {
+    "term": "AWS",
+    "category": "云服务",
+    "explanation_zh": "Amazon Web Services，亚马逊旗下的云计算服务平台，全球市场份额领先。",
+    "explanation_en": "Amazon Web Services, the largest global cloud computing platform."
+  },
+  {
+    "term": "Azure",
+    "category": "云服务",
+    "explanation_zh": "微软旗下的云计算平台（常被误翻为“蔚蓝”），提供虚拟机、AI 服务及企业云基础设施。",
+    "explanation_en": "Microsoft's cloud computing platform for hosting, AI, and enterprise services."
+  },
+  {
+    "term": "GCP",
+    "category": "云服务",
+    "explanation_zh": "Google Cloud Platform，谷歌推出的云计算与大数据、AI 托管服务平台。",
+    "explanation_en": "Google Cloud Platform, Google's suite of cloud computing and AI services."
+  },
+  {
+    "term": "PostgreSQL",
+    "category": "数据库",
+    "explanation_zh": "功能强大、高度可靠的开源关系型数据库，支持 JSON、全文检索及 pgvector 向量扩展。",
+    "explanation_en": "A powerful open-source object-relational database system with rich extensions like pgvector."
+  },
+  {
+    "term": "MySQL",
+    "category": "数据库",
+    "explanation_zh": "全球最常用的开源关系型数据库之一，广泛应用于 Web 应用与企业后台。",
+    "explanation_en": "A widely used open-source relational database management system."
+  },
+  {
+    "term": "Redis",
+    "category": "数据库",
+    "explanation_zh": "高性能开源内存键值数据库，常用于缓存、会话存储、排行榜与消息队列。",
+    "explanation_en": "An ultra-fast in-memory key-value data store used for caching, sessions, and queues."
+  },
+  {
+    "term": "MongoDB",
+    "category": "数据库",
+    "explanation_zh": "流行的开源文档型 NoSQL 数据库，以灵活的类 JSON（BSON）文档结构存储数据。",
+    "explanation_en": "A popular document-oriented NoSQL database storing flexible JSON-like documents."
+  },
+  {
+    "term": "SQLite",
+    "category": "数据库",
+    "explanation_zh": "轻量级嵌入式单文件关系型数据库，无需独立服务器进程，常用于桌面软件与移动应用。",
+    "explanation_en": "A lightweight, serverless, single-file relational database embedded in apps."
+  },
+  {
+    "term": "Nginx",
+    "category": "运维工具",
+    "explanation_zh": "高性能开源 Web 服务器、反向代理与负载均衡软件。",
+    "explanation_en": "A high-performance open-source web server, reverse proxy, and load balancer."
+  },
+  {
+    "term": "Notion",
+    "category": "效率工具",
+    "explanation_zh": "集文档笔记、知识库、看板与多维数据库于一体的协作工作空间软件。",
+    "explanation_en": "An all-in-one workspace combining notes, wikis, tasks, and relational databases."
+  },
+  {
+    "term": "Obsidian",
+    "category": "效率工具",
+    "explanation_zh": "基于本地 Markdown 文件的双向链接笔记与个人知识库软件（常被误翻为“黑曜石”）。",
+    "explanation_en": "A local-first Markdown knowledge base and note-taking app with bidirectional links."
+  },
+  {
+    "term": "Figma",
+    "category": "设计工具",
+    "explanation_zh": "基于浏览器的实时协作 UI/UX 界面设计与原型制作工具。",
+    "explanation_en": "A collaborative web-based interface design and prototyping tool."
+  },
+  {
+    "term": "Linear",
+    "category": "效率工具",
+    "explanation_zh": "以极速响应和精致交互著称的现代软件研发项目管理与 Issue 追踪工具。",
+    "explanation_en": "A fast, keyboard-centric issue tracking and project management tool for software teams."
+  },
+  {
+    "term": "Raycast",
+    "category": "效率工具",
+    "explanation_zh": "高度可扩展的快捷键效率启动器，支持插件、剪贴板历史、快捷指令与 AI 辅助。",
+    "explanation_en": "An extensible keyboard-driven launcher and productivity hub."
+  },
+  {
+    "term": "Stack Overflow",
+    "category": "社区/网站",
+    "explanation_zh": "全球程序员最知名的编程技术问答社区。",
+    "explanation_en": "The largest Q&A community for software developers."
+  },
+  {
+    "term": "Hacker News",
+    "category": "社区/网站",
+    "explanation_zh": "由 Y Combinator 运营的科技、创业与编程新闻讨论社区。",
+    "explanation_en": "A social news site focused on computer science, startups, and technology run by Y Combinator."
+  },
+  {
+    "term": "Reddit",
+    "category": "社区/网站",
+    "explanation_zh": "以主题子版块（Subreddit）为核心的大型英文综合讨论社区。",
+    "explanation_en": "A massive network of topic-based online discussion communities (subreddits)."
+  },
+  {
+    "term": "API",
+    "category": "基础概念",
+    "explanation_zh": "Application Programming Interface（应用程序编程接口），不同软件或服务之间互相通信的标准契约。",
+    "explanation_en": "Application Programming Interface, a contract enabling software systems to communicate."
+  },
+  {
+    "term": "SDK",
+    "category": "基础概念",
+    "explanation_zh": "Software Development Kit（软件开发工具包），某平台提供给开发者的代码库、文档与工具集合。",
+    "explanation_en": "Software Development Kit, a bundle of libraries and tools for building on a platform."
+  },
+  {
+    "term": "CLI",
+    "category": "基础概念",
+    "explanation_zh": "Command-Line Interface（命令行界面），通过终端输入文字命令来操作程序的方式。",
+    "explanation_en": "Command-Line Interface, a text-based way to interact with software in a terminal."
+  },
+  {
+    "term": "IDE",
+    "category": "基础概念",
+    "explanation_zh": "Integrated Development Environment（集成开发环境），集成代码编辑、调试、编译与重构功能的软件。",
+    "explanation_en": "Integrated Development Environment combining code editing, debugging, and build tools."
+  },
+  {
+    "term": "DOM",
+    "category": "Web 技术",
+    "explanation_zh": "Document Object Model（文档对象模型），浏览器将 HTML 网页解析为可供 JavaScript 操作的树状结构。",
+    "explanation_en": "Document Object Model, the in-memory tree representation of an HTML document in browsers."
+  },
+  {
+    "term": "GraphQL",
+    "category": "Web 技术",
+    "explanation_zh": "由 Meta 开发的 API 查询语言，允许客户端精确声明所需字段，避免多余数据返回。",
+    "explanation_en": "A query language for APIs enabling clients to request exact data structures."
+  },
+  {
+    "term": "gRPC",
+    "category": "Web 技术",
+    "explanation_zh": "Google 开源的高性能远程过程调用框架，基于 HTTP/2 与 Protocol Buffers，常用于微服务通信。",
+    "explanation_en": "A high-performance open-source RPC framework using HTTP/2 and Protocol Buffers."
+  },
+  {
+    "term": "WebSocket",
+    "category": "Web 技术",
+    "explanation_zh": "在单个 TCP 连接上提供全双工实时双向通信的网络协议，常用于聊天、行情与协同编辑。",
+    "explanation_en": "A protocol providing full-duplex real-time communication over a single TCP connection."
+  },
+  {
+    "term": "OAuth",
+    "category": "安全/协议",
+    "explanation_zh": "开放授权协议，允许用户在不暴露密码的情况下授权第三方应用访问特定资源（如“使用 GitHub 登录”）。",
+    "explanation_en": "An open authorization standard allowing delegated access without sharing passwords."
+  },
+  {
+    "term": "JWT",
+    "category": "安全/协议",
+    "explanation_zh": "JSON Web Token，一种紧凑、自包含且带数字签名的 JSON 令牌格式，广泛用于无状态登录鉴权。",
+    "explanation_en": "JSON Web Token, a compact signed token format widely used for stateless authentication."
+  },
+  {
+    "term": "HTTP",
+    "category": "网络协议",
+    "explanation_zh": "超文本传输协议，万维网中浏览器与服务器交换数据的基础协议。",
+    "explanation_en": "Hypertext Transfer Protocol, the foundational data communication protocol of the web."
+  },
+  {
+    "term": "HTTPS",
+    "category": "网络协议",
+    "explanation_zh": "基于 TLS/SSL 加密的安全 HTTP 协议，用于防止网络传输内容被窃听或篡改。",
+    "explanation_en": "HTTP secured with TLS/SSL encryption for private, tamper-proof web communication."
+  },
+  {
+    "term": "DNS",
+    "category": "网络协议",
+    "explanation_zh": "域名系统（Domain Name System），负责把人类易读的网址域名解析为服务器 IP 地址。",
+    "explanation_en": "Domain Name System, translating human-readable domain names into IP addresses."
+  },
+  {
+    "term": "CDN",
+    "category": "网络架构",
+    "explanation_zh": "内容分发网络（Content Delivery Network），通过全球边缘节点缓存资源以加速网页加载。",
+    "explanation_en": "Content Delivery Network, geographically distributed servers speeding up web delivery."
+  },
+  {
+    "term": "SSH",
+    "category": "网络协议",
+    "explanation_zh": "Secure Shell，用于加密远程登录服务器、执行命令及安全传输文件的网络协议。",
+    "explanation_en": "Secure Shell, a cryptographic protocol for secure remote login and file transfer."
+  },
+  {
+    "term": "TLS",
+    "category": "安全/协议",
+    "explanation_zh": "传输层安全协议（SSL 的继任者），为 HTTPS 等网络通信提供加密与身份验证。",
+    "explanation_en": "Transport Layer Security, the cryptographic protocol securing HTTPS connections."
+  },
+  {
+    "term": "SSL",
+    "category": "安全/协议",
+    "explanation_zh": "安全套接字层协议（现已被 TLS 取代，日常仍常统称为 SSL 证书）。",
+    "explanation_en": "Secure Sockets Layer, the predecessor to TLS for encrypted network links."
+  },
+  {
+    "term": "Markdown",
+    "category": "格式标准",
+    "explanation_zh": "轻量级纯文本标记语言，用简单符号排版标题、列表、链接和代码块，广泛用于文档与博客。",
+    "explanation_en": "A lightweight plain-text markup language widely used for documentation and notes."
+  },
+  {
+    "term": "JSON",
+    "category": "格式标准",
+    "explanation_zh": "JavaScript Object Notation，轻量级、人机易读的结构化数据交换格式。",
+    "explanation_en": "JavaScript Object Notation, a lightweight text format for structured data exchange."
+  },
+  {
+    "term": "YAML",
+    "category": "格式标准",
+    "explanation_zh": "以缩进表达层级、可读性强的配置文件格式，常用于 Docker、K8s 与 CI/CD 配置。",
+    "explanation_en": "A human-readable indentation-based serialization format common in config files."
+  },
+  {
+    "term": "Regex",
+    "category": "基础概念",
+    "explanation_zh": "Regular Expression（正则表达式），用特定语法规则高效匹配、查找和替换字符串的模式。",
+    "explanation_en": "Regular Expression, a concise pattern syntax for matching and transforming text."
+  },
+  {
+    "term": "SSR",
+    "category": "Web 技术",
+    "explanation_zh": "Server-Side Rendering（服务端渲染），由服务器先生成完整 HTML 再返回给浏览器，利于首屏速度与 SEO。",
+    "explanation_en": "Server-Side Rendering, generating HTML on the server before sending it to the browser."
+  },
+  {
+    "term": "SaaS",
+    "category": "商业/云模式",
+    "explanation_zh": "Software as a Service（软件即服务），用户无需本地安装维护，通过浏览器按订阅使用云端软件。",
+    "explanation_en": "Software as a Service, cloud-hosted software delivered over the web on demand."
+  },
+  {
+    "term": "GPU",
+    "category": "硬件/计算",
+    "explanation_zh": "图形处理器（显卡核心），因具备海量并行计算单元而成为深度学习与大模型推理的核心算力。",
+    "explanation_en": "Graphics Processing Unit, widely used for parallel rendering and AI workloads."
+  },
+  {
+    "term": "VRAM",
+    "category": "硬件/计算",
+    "explanation_zh": "显存（Video RAM），显卡专用高速内存；本地运行大模型时决定能加载多大参数量的模型。",
+    "explanation_en": "Video RAM on a GPU; a key bottleneck when running local AI models."
+  },
+  {
+    "term": "NPU",
+    "category": "硬件/计算",
+    "explanation_zh": "神经网络处理器（Neural Processing Unit），专为低功耗端侧 AI 推理设计的硬件加速单元。",
+    "explanation_en": "Neural Processing Unit, specialized silicon for energy-efficient on-device AI inference."
+  },
+  {
+    "term": "npm",
+    "category": "包管理器",
+    "explanation_zh": "Node Package Manager，JavaScript 与 Node.js 生态默认的开源软件仓库与包管理工具。",
+    "explanation_en": "The default package manager and registry for JavaScript and Node.js."
+  },
+  {
+    "term": "pip",
+    "category": "包管理器",
+    "explanation_zh": "Python 官方标准的第三方库安装与包管理工具。",
+    "explanation_en": "The standard package installer for Python libraries from PyPI."
+  },
+  {
+    "term": "Conda",
+    "category": "包管理器",
+    "explanation_zh": "跨平台的开源包管理与虚拟环境管理工具，广泛用于 Python、数据科学与 AI 开发。",
+    "explanation_en": "An open-source package and environment manager popular in Python and data science."
+  },
+  {
+    "term": "Vibe Coding",
+    "category": "AI 趋势",
+    "explanation_zh": "氛围编程：指开发者主要用自然语言描述想法与需求，由 AI 编程助手主导编写和迭代代码的开发方式。",
+    "explanation_en": "An AI-assisted coding style driven primarily by high-level natural language prompts and iteration."
+  },
+  {
+    "term": "Open Source",
+    "category": "通用概念",
+    "explanation_zh": "开源：源代码公开且遵循开源协议（如 MIT、Apache 2.0），允许他人自由使用、修改与分发。",
+    "explanation_en": "Software with publicly accessible source code licensed for free use, modification, and sharing."
+  },
+  {
+    "term": "Windsurf",
+    "category": "开发工具",
+    "explanation_zh": "Codeium 推出的 AI 原生集成开发环境（IDE），支持多文件 Agent 协作编辑（常被误翻为“风帆冲浪”）。",
+    "explanation_en": "An AI-native IDE by Codeium featuring multi-file agentic code editing."
+  },
+  {
+    "term": "Cline",
+    "category": "AI 工具",
+    "explanation_zh": "开源的 VS Code 自主 AI 编程智能体插件，可调用终端、浏览器和 MCP 工具完成复杂开发任务。",
+    "explanation_en": "An open-source autonomous AI coding agent extension for VS Code supporting terminal and MCP tools."
+  },
+  {
+    "term": "Aider",
+    "category": "AI 工具",
+    "explanation_zh": "流行的开源终端 AI 结对编程工具，可直接与 Git 仓库深度集成并自动提交代码修改。",
+    "explanation_en": "An open-source terminal-based AI pair programming tool deeply integrated with Git."
+  },
+  {
+    "term": "OpenRouter",
+    "category": "AI 平台",
+    "explanation_zh": "统一大模型 API 聚合路由平台，通过单个 OpenAI 兼容接口即可调用各家付费及免费模型。",
+    "explanation_en": "A unified API router providing access to multiple paid and free LLMs through one OpenAI-compatible endpoint."
+  },
+  {
+    "term": "Mistral",
+    "category": "AI 模型/应用",
+    "explanation_zh": "法国 AI 公司 Mistral AI 及其推出的高效开源/商用大语言模型系列（常被误翻为“西北风”）。",
+    "explanation_en": "French AI company Mistral AI and its family of efficient open-weight and commercial LLMs."
+  },
+  {
+    "term": "Grok",
+    "category": "AI 模型/应用",
+    "explanation_zh": "由 xAI 开发的对话式人工智能大语言模型，深度集成实时信息检索能力。",
+    "explanation_en": "A conversational AI language model family developed by xAI."
+  },
+  {
+    "term": "xAI",
+    "category": "AI 机构",
+    "explanation_zh": "埃隆·马斯克创立的人工智能公司，代表产品为 Grok 系列大模型。",
+    "explanation_en": "An artificial intelligence company founded by Elon Musk, creator of the Grok model family."
+  },
+  {
+    "term": "Cohere",
+    "category": "AI 机构",
+    "explanation_zh": "专注企业级大语言模型、词嵌入（Embedding）与重排模型（Rerank）的 AI 公司。",
+    "explanation_en": "An enterprise AI company specializing in LLMs, embeddings, and reranking models."
+  },
+  {
+    "term": "Flux",
+    "category": "AI 模型/应用",
+    "explanation_zh": "Black Forest Labs 推出的新一代高画质开源文生图模型系列（常被误翻为“通量”或“助焊剂”）。",
+    "explanation_en": "A next-generation high-fidelity image generation model family by Black Forest Labs."
+  },
+  {
+    "term": "ComfyUI",
+    "category": "AI 工具",
+    "explanation_zh": "基于节点流（Node Graph）的开源 AI 图像与视频生成工作流界面，常用于 Stable Diffusion 与 Flux。",
+    "explanation_en": "A powerful node-based open-source workflow UI for diffusion and video generation models."
+  },
+  {
+    "term": "GGUF",
+    "category": "AI 格式",
+    "explanation_zh": "llama.cpp 生态标准的量化模型单文件存储格式，便于在 CPU 与消费级显卡上高效运行本地大模型。",
+    "explanation_en": "The standard quantized single-file model format used by llama.cpp, Ollama, and LM Studio."
+  },
+  {
+    "term": "llama.cpp",
+    "category": "AI 框架",
+    "explanation_zh": "使用纯 C/C++ 编写的高性能开源大模型本地推理引擎，支持 CPU、CUDA、Metal 与 Vulkan 加速。",
+    "explanation_en": "A high-performance C/C++ inference engine for running quantized LLMs locally across CPUs and GPUs."
+  },
+  {
+    "term": "MLX",
+    "category": "AI 框架",
+    "explanation_zh": "苹果公司专为 Apple Silicon（M 系列芯片）打造的开源机器学习与大模型推理框架。",
+    "explanation_en": "Apple's open-source array and machine learning framework optimized for Apple Silicon."
+  },
+  {
+    "term": "ONNX",
+    "category": "AI 标准",
+    "explanation_zh": "Open Neural Network Exchange（开放神经网络交换格式），用于在不同深度学习框架间跨平台部署模型。",
+    "explanation_en": "Open Neural Network Exchange, an open format enabling cross-framework AI model interoperability."
+  },
+  {
+    "term": "TensorRT",
+    "category": "AI 推理",
+    "explanation_zh": "NVIDIA 推出的高性能深度学习推理优化器与运行时，可大幅加速模型在 GPU 上的推理速度。",
+    "explanation_en": "NVIDIA's high-performance deep learning inference optimizer and runtime for GPUs."
+  },
+  {
+    "term": "Triton",
+    "category": "AI / 推理",
+    "explanation_zh": "可指 OpenAI 开源的 GPU 算子编程语言，或 NVIDIA 开源的推理服务器（Triton Inference Server）。",
+    "explanation_en": "Either OpenAI's GPU kernel language or NVIDIA's Triton Inference Server for AI deployments."
+  },
+  {
+    "term": "FastAPI",
+    "category": "后端框架",
+    "explanation_zh": "现代、高性能的 Python 异步 Web API 框架，基于类型注解自动生成 OpenAPI 交互式文档。",
+    "explanation_en": "A modern, high-performance Python async web framework with automatic OpenAPI documentation."
+  },
+  {
+    "term": "Django",
+    "category": "后端框架",
+    "explanation_zh": "功能完备（Batteries-included）的 Python Web 框架，内置 ORM、后台管理与安全机制。",
+    "explanation_en": "A full-featured, batteries-included Python web framework with ORM and admin tooling."
+  },
+  {
+    "term": "Flask",
+    "category": "后端框架",
+    "explanation_zh": "轻量灵活的 Python 微型 Web 框架（常被误翻为“烧瓶”），适合快速搭建 API 与小型服务。",
+    "explanation_en": "A lightweight, extensible Python micro web framework."
+  },
+  {
+    "term": "Spring Boot",
+    "category": "后端框架",
+    "explanation_zh": "Java 生态最主流的企业级后端开发框架，以约定优于配置与自动装配简化微服务开发。",
+    "explanation_en": "The leading Java framework for building production-grade backend services with auto-configuration."
+  },
+  {
+    "term": "Svelte",
+    "category": "前端框架",
+    "explanation_zh": "编译时驱动的现代前端框架，无需虚拟 DOM，将组件直接编译为高效原生 JavaScript。",
+    "explanation_en": "A compiler-driven frontend framework that outputs lean vanilla JavaScript without a virtual DOM."
+  },
+  {
+    "term": "Astro",
+    "category": "前端框架",
+    "explanation_zh": "主打内容型网站与“群岛架构”的现代 Web 框架，默认零 JS 输出以实现极致首屏速度。",
+    "explanation_en": "A modern content-focused web framework using Islands Architecture for ultra-fast page loads."
+  },
+  {
+    "term": "Nuxt",
+    "category": "前端框架",
+    "explanation_zh": "基于 Vue 构建的开源全栈 Web 框架，内置服务端渲染（SSR）、静态生成与约定式路由。",
+    "explanation_en": "An open-source full-stack web framework built on top of Vue with SSR and file-based routing."
+  },
+  {
+    "term": "Three.js",
+    "category": "前端库",
+    "explanation_zh": "最流行的浏览器 3D 图形 JavaScript 库，封装 WebGL/WebGPU 实现网页 3D 渲染与动画。",
+    "explanation_en": "The most popular JavaScript 3D graphics library for rendering interactive WebGL/WebGPU scenes."
+  },
+  {
+    "term": "WebAssembly",
+    "category": "Web 技术",
+    "explanation_zh": "简称 Wasm，可在现代浏览器中以接近原生速度运行的低级二进制指令格式。",
+    "explanation_en": "A portable binary instruction format (Wasm) enabling near-native performance in web browsers."
+  },
+  {
+    "term": "Wasm",
+    "category": "Web 技术",
+    "explanation_zh": "WebAssembly 的简称，支持将 Rust、C++、Go 等语言编译到浏览器或边缘节点高效执行。",
+    "explanation_en": "Short for WebAssembly, a fast binary target for running compiled code in browsers and runtimes."
+  },
+  {
+    "term": "WebGPU",
+    "category": "Web 技术",
+    "explanation_zh": "新一代浏览器图形与通用计算 API，支持网页端直接调用 GPU 进行 3D 渲染和本地 AI 推理。",
+    "explanation_en": "A modern web API providing direct GPU access for 3D rendering and browser-side AI compute."
+  },
+  {
+    "term": "Bun",
+    "category": "运行时",
+    "explanation_zh": "基于 Zig 与 JavaScriptCore 打造的一体化超快 JavaScript/TypeScript 运行时、打包器与包管理器（常被误翻为“小圆面包”）。",
+    "explanation_en": "An all-in-one fast JavaScript/TypeScript runtime, bundler, and package manager written in Zig."
+  },
+  {
+    "term": "Deno",
+    "category": "运行时",
+    "explanation_zh": "Node.js 作者打造的现代安全 JavaScript/TypeScript 运行时，原生支持 TypeScript 与权限沙箱。",
+    "explanation_en": "A modern, secure JavaScript and TypeScript runtime created by the original author of Node.js."
+  },
+  {
+    "term": "pnpm",
+    "category": "包管理器",
+    "explanation_zh": "高性能 JavaScript 包管理器，通过全局内容寻址硬链接大幅节省磁盘空间与安装时间。",
+    "explanation_en": "A fast, disk-space-efficient Node.js package manager using a content-addressable store."
+  },
+  {
+    "term": "uv",
+    "category": "包管理器",
+    "explanation_zh": "Astral 用 Rust 编写的极速 Python 包管理与虚拟环境工具，速度比传统 pip 快一个数量级。",
+    "explanation_en": "An ultra-fast Python package and project manager written in Rust by Astral."
+  },
+  {
+    "term": "Cargo",
+    "category": "包管理器",
+    "explanation_zh": "Rust 语言官方的构建系统、依赖管理与包发布工具（常被误翻为“货物”）。",
+    "explanation_en": "Rust's official build system and package manager."
+  },
+  {
+    "term": "CMake",
+    "category": "构建工具",
+    "explanation_zh": "广泛用于 C/C++ 项目的跨平台自动化构建配置系统。",
+    "explanation_en": "A widely used cross-platform build system generator for C and C++ projects."
+  },
+  {
+    "term": "LLVM",
+    "category": "编译器",
+    "explanation_zh": "模块化、可复用的开源编译器基础架构，Clang、Rust、Swift 等语言编译器均构建其上。",
+    "explanation_en": "A modular open-source compiler toolchain infrastructure powering Clang, Rust, and Swift."
+  },
+  {
+    "term": "Playwright",
+    "category": "测试工具",
+    "explanation_zh": "微软开源的现代化跨浏览器端到端（E2E）自动化测试与网页操作框架（常被误翻为“剧作家”）。",
+    "explanation_en": "Microsoft's open-source end-to-end browser automation and testing framework."
+  },
+  {
+    "term": "Puppeteer",
+    "category": "测试工具",
+    "explanation_zh": "Chrome 团队维护的 Node.js 浏览器自动化库，常用于无头网页渲染、截图与爬取（常被误翻为“木偶师”）。",
+    "explanation_en": "A Node.js library by the Chrome team for automating Chromium browsers over DevTools Protocol."
+  },
+  {
+    "term": "Pytest",
+    "category": "测试工具",
+    "explanation_zh": "Python 社区最受欢迎的测试框架，支持简洁断言、Fixture 注入与丰富插件生态。",
+    "explanation_en": "The most popular Python testing framework, known for concise assertions and fixtures."
+  },
+  {
+    "term": "Prometheus",
+    "category": "云与运维",
+    "explanation_zh": "CNCF 毕业的开源时序监控与告警系统（常被误翻为“普罗米修斯”），云原生可观测性标配。",
+    "explanation_en": "An open-source time-series monitoring and alerting toolkit central to cloud-native observability."
+  },
+  {
+    "term": "Grafana",
+    "category": "云与运维",
+    "explanation_zh": "流行的开源数据可视化与监控仪表盘平台，常与 Prometheus、Loki 等搭配展示指标。",
+    "explanation_en": "An open-source analytics and interactive observability dashboard platform."
+  },
+  {
+    "term": "Terraform",
+    "category": "云与运维",
+    "explanation_zh": "HashiCorp 推出的基础设施即代码（IaC）工具，用声明式配置自动化管理多云资源。",
+    "explanation_en": "An Infrastructure as Code (IaC) tool for declaratively provisioning cloud infrastructure."
+  },
+  {
+    "term": "Kafka",
+    "category": "中间件",
+    "explanation_zh": "Apache 开源的高吞吐量分布式事件流与消息队列平台（常被误翻为作家“卡夫卡”）。",
+    "explanation_en": "Apache Kafka, a distributed high-throughput event streaming and messaging platform."
+  },
+  {
+    "term": "Elasticsearch",
+    "category": "数据库",
+    "explanation_zh": "基于 Lucene 的开源分布式全文搜索与日志分析引擎。",
+    "explanation_en": "A distributed full-text search and analytics engine built on Apache Lucene."
+  },
+  {
+    "term": "ClickHouse",
+    "category": "数据库",
+    "explanation_zh": "高性能开源列式分析型数据库（OLAP），擅长海量数据实时聚合查询。",
+    "explanation_en": "A fast open-source column-oriented OLAP database for real-time analytical queries."
+  },
+  {
+    "term": "DuckDB",
+    "category": "数据库",
+    "explanation_zh": "轻量级嵌入式列式分析数据库，被称为“分析领域的 SQLite”，可直接高效查询 Parquet/CSV。",
+    "explanation_en": "An in-process analytical SQL database designed for fast local analytics over Parquet and CSV."
+  },
+  {
+    "term": "Milvus",
+    "category": "向量数据库",
+    "explanation_zh": "开源分布式向量数据库，广泛用于大规模 AI 语义检索与 RAG 知识库场景。",
+    "explanation_en": "An open-source distributed vector database built for scalable AI similarity search and RAG."
+  },
+  {
+    "term": "Qdrant",
+    "category": "向量数据库",
+    "explanation_zh": "使用 Rust 编写的高性能开源向量检索引擎，支持过滤查询与本地轻量部署。",
+    "explanation_en": "A high-performance open-source vector search engine written in Rust."
+  },
+  {
+    "term": "Chroma",
+    "category": "向量数据库",
+    "explanation_zh": "面向 AI 应用的轻量级开源嵌入式向量数据库，常用于本地 RAG 原型开发。",
+    "explanation_en": "An open-source lightweight embedding database built for AI and RAG applications."
+  },
+  {
+    "term": "Tampermonkey",
+    "category": "浏览器工具",
+    "explanation_zh": "俗称“油猴”，最流行的浏览器用户脚本管理器扩展，可用于自定义网页功能。",
+    "explanation_en": "The most popular browser userscript manager extension for customizing websites."
+  },
+  {
+    "term": "Brave",
+    "category": "浏览器",
+    "explanation_zh": "基于 Chromium 内核、主打隐私保护与内置广告拦截的开源网页浏览器（常被误翻为“勇敢”）。",
+    "explanation_en": "A privacy-focused Chromium web browser with built-in ad and tracker blocking."
+  },
+  {
+    "term": "Arc",
+    "category": "浏览器",
+    "explanation_zh": "The Browser Company 打造的现代侧边栏生产力浏览器（常被误翻为“弧线”）。",
+    "explanation_en": "A modern productivity-focused Chromium web browser with vertical tabs and spaces."
+  }
 ]

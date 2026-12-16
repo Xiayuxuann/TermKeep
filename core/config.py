@@ -11,7 +11,7 @@ from typing import Any
 
 
 APP_NAME = "TermKeep"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.0"
 
 LLM_PRESETS: dict[str, dict[str, str]] = {
     "ollama": {

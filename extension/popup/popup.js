@@ -2,6 +2,7 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 let activeTabId = null;
+let activeHost = "";
 let pageActive = false;
 
 function sendBg(msg) {
@@ -36,9 +37,30 @@ function setStyleButtons(style) {
   });
 }
 
+function setHostRuleButtons(rule) {
+  $$("#seg-host-rule .seg-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.rule === rule);
+  });
+}
+
 async function init() {
   const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-  activeTabId = tabs[0]?.id || null;
+  const tab = tabs[0];
+  activeTabId = tab?.id || null;
+  try {
+    if (tab?.url && /^https?:\/\//i.test(tab.url)) {
+      activeHost = new URL(tab.url).hostname.toLowerCase();
+    }
+  } catch {
+    activeHost = "";
+  }
+
+  const hostBox = $("#site-rule-box");
+  if (activeHost) {
+    $("#site-host").textContent = activeHost;
+  } else {
+    hostBox.style.display = "none";
+  }
 
   const boot = await sendBg({ type: "GET_BOOTSTRAP" });
   if (boot && boot.ok) {
@@ -48,6 +70,17 @@ async function init() {
     $("#sel-mode").value = cfg.engine_mode || "hybrid";
     $("#chk-bubble").checked = cfg.selection_bubble !== false;
     setStyleButtons(cfg.display_style || "bilingual");
+
+    if (activeHost) {
+      const autoList = (cfg.auto_translate_hosts || []).map((h) => String(h).toLowerCase());
+      const exclList = (cfg.excluded_hosts || []).map((h) => String(h).toLowerCase());
+      const rule = exclList.includes(activeHost)
+        ? "exclude"
+        : autoList.includes(activeHost)
+          ? "auto"
+          : "none";
+      setHostRuleButtons(rule);
+    }
   }
 
   const pageStatus = await sendTab({ type: "GET_PAGE_STATUS" });
@@ -73,6 +106,22 @@ async function init() {
       setStyleButtons(style);
       await sendBg({ type: "SAVE_CONFIG", patch: { display_style: style } });
       await sendTab({ type: "TOGGLE_DISPLAY_STYLE", style });
+    });
+  });
+
+  $$("#seg-host-rule .seg-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!activeHost) return;
+      const rule = btn.dataset.rule;
+      setHostRuleButtons(rule);
+      await sendBg({ type: "SET_HOST_RULE", host: activeHost, rule });
+      if (rule === "auto" && !pageActive) {
+        const res = await sendTab({ type: "START_PAGE_TRANSLATE" });
+        if (res && res.ok) updateToggleUI(true, 0);
+      } else if (rule === "exclude" && pageActive) {
+        await sendTab({ type: "STOP_PAGE_TRANSLATE" });
+        updateToggleUI(false, 0);
+      }
     });
   });
 

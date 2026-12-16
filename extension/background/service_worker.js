@@ -248,14 +248,29 @@ async function handleTranslate(text, overrides = {}) {
   const mode = overrides.engine_mode || config.engine_mode || "hybrid";
   const { src, tgt } = detectDirection(cleaned, directionPref);
 
-  const cacheKey = `${mode}|${src}|${tgt}|${config.heuristic_protect}|${cleaned}`;
+  const extraTerms = Array.isArray(overrides.extraTerms)
+    ? overrides.extraTerms
+        .map((t) => String(t || "").trim())
+        .filter((t) => t.length >= 2 && t.length <= 80)
+    : [];
+
+  const cacheKey = `${mode}|${src}|${tgt}|${config.heuristic_protect}|${extraTerms.join(",")}|${cleaned}`;
   if (!overrides.bypassCache && translationCache.has(cacheKey)) {
     return { ...translationCache.get(cacheKey), cached: true };
   }
 
   const started = performance.now();
   const builtin = await getBuiltinGlossary();
-  const activeEntries = mergeActiveEntries(builtin, customGlossary, config.disabled_builtin_terms);
+  const codeEntries = extraTerms.map((term) => ({
+    term,
+    category: "行内代码",
+    explanation_zh: "网页段落中的行内代码、命令或快捷键片段，已自动保留原文防止机翻破坏。",
+    explanation_en: "Inline code, command, or shortcut inside the paragraph preserved verbatim.",
+    source: "code",
+    enabled: true,
+  }));
+  const baseEntries = mergeActiveEntries(builtin, customGlossary, config.disabled_builtin_terms);
+  const activeEntries = [...codeEntries, ...baseEntries].sort((a, b) => b.term.length - a.term.length);
   const matches = findMatches(cleaned, activeEntries, {
     heuristic: Boolean(config.heuristic_protect),
     disabledBuiltinTerms: config.disabled_builtin_terms,
@@ -497,6 +512,27 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
           const next = { ...config, ...(msg.patch || {}) };
           await chrome.storage.local.set({ config: next });
           clearTranslationCache();
+          sendResponse({ ok: true, config: next });
+          break;
+        }
+        case "SET_HOST_RULE": {
+          const host = String(msg.host || "").trim().toLowerCase();
+          const rule = msg.rule || "none"; // "auto" | "exclude" | "none"
+          const { config } = await getStorageState();
+          const autoSet = new Set((config.auto_translate_hosts || []).map((h) => String(h).toLowerCase()));
+          const exclSet = new Set((config.excluded_hosts || []).map((h) => String(h).toLowerCase()));
+          if (host) {
+            autoSet.delete(host);
+            exclSet.delete(host);
+            if (rule === "auto") autoSet.add(host);
+            if (rule === "exclude") exclSet.add(host);
+          }
+          const next = {
+            ...config,
+            auto_translate_hosts: Array.from(autoSet).sort(),
+            excluded_hosts: Array.from(exclSet).sort(),
+          };
+          await chrome.storage.local.set({ config: next });
           sendResponse({ ok: true, config: next });
           break;
         }

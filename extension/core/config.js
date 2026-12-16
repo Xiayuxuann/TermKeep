@@ -59,4 +59,6 @@ export const DEFAULT_CONFIG = {
   llm_model: "qwen2.5:7b",
   llm_timeout: 25,
   disabled_builtin_terms: [],
+  auto_translate_hosts: [],
+  excluded_hosts: [],
 };

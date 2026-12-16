@@ -67,6 +67,39 @@ test("protectText, restorePlainText, and annotateSegments roundtrip cleanly", ()
   assert.equal(terms.length, 3);
 });
 
+test("inline code extraTerms protect commands like npm install with highest priority", () => {
+  const active = mergeActiveEntries(builtin, []);
+  const codeEntry = {
+    term: "npm install",
+    category: "行内代码",
+    explanation_zh: "行内代码片段",
+    explanation_en: "Inline code snippet",
+    source: "code",
+    enabled: true,
+  };
+  const combined = [codeEntry, ...active].sort((a, b) => b.term.length - a.term.length);
+  const text = "Run npm install to add FastAPI and Windsurf plugins.";
+  const matches = findMatches(text, combined, { heuristic: true });
+  const terms = matches.map((m) => m.matchedText);
+  assert.ok(terms.includes("npm install"));
+  assert.ok(terms.includes("FastAPI"));
+  assert.ok(terms.includes("Windsurf"));
+
+  const payload = protectText(text, matches);
+  assert.ok(!payload.plainMasked.includes("npm install"));
+  const restored = restorePlainText(payload.plainMasked, payload.placeholders);
+  const { segments } = annotateSegments(restored, matches.map((m) => m.entry));
+  const codeSeg = segments.find((s) => s.type === "term" && s.text === "npm install");
+  assert.equal(codeSeg?.meta?.source, "code");
+});
+
+test("shared built-in glossary is synced between desktop and extension with 180+ entries", () => {
+  const desktopRaw = fs.readFileSync(path.join(rootDir, "data", "builtin_glossary.json"), "utf8");
+  const extRaw = fs.readFileSync(path.join(rootDir, "extension", "data", "builtin_glossary.json"), "utf8");
+  assert.equal(desktopRaw, extRaw);
+  assert.ok(builtin.length >= 180, `Expected >= 180 glossary terms, got ${builtin.length}`);
+});
+
 test("all extension scripts parse cleanly without syntax errors", async () => {
   const { execFileSync } = await import("node:child_process");
   const scripts = [

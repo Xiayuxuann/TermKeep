@@ -80,6 +80,7 @@
           <div class="footer-left">
             <span id="char-count" class="muted-text">0 字</span>
             <button id="btn-sample" class="text-btn" title="填入包含 Copilot、Transformer、Docker 等专有名词的示例">试试示例</button>
+            <button id="btn-history" class="text-btn" title="查看最近 20 条翻译历史">历史 <span id="history-count"></span></button>
             <button id="btn-clear" class="text-btn">清空</button>
           </div>
           <div class="footer-right">
@@ -89,6 +90,15 @@
             </button>
           </div>
         </div>
+      </section>
+
+      <!-- Collapsible Recent History Drawer -->
+      <section id="history-panel" class="card history-panel hidden">
+        <div class="history-head">
+          <span class="muted-text">最近翻译历史（点击回看）</span>
+          <button id="btn-clear-history" class="text-btn">清空历史</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
       </section>
 
       <!-- Output Result Card -->

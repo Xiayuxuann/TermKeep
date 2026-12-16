@@ -9,6 +9,9 @@ if (-not (Test-Path $Py)) {
     & $Py -m pip install -r (Join-Path $Root "requirements.txt")
 }
 
+Write-Host "Syncing shared glossary..." -ForegroundColor Cyan
+& $Py (Join-Path $Root "scripts\sync_glossary.py")
+
 Write-Host "Generating icons..." -ForegroundColor Cyan
 & $Py (Join-Path $Root "scripts\generate_icon.py")
 
